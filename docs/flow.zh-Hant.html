@@ -175,7 +175,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <ul class="touch">
       <li><b>1</b><span><strong>回答問題。</strong>票沒寫清楚、有兩種都說得通的做法、或審查與實作意見不一致時，它會停下來等，不會自己選。一次一題，附選項與建議。</span></li>
       <li><b>2</b><span><strong>要人操作的驗收。</strong>驗收條件寫明要人實際操作的，你操作過才打勾。有沒勾的就不能合併。</span></li>
-      <li><b>3</b><span><strong>合併前同意。</strong>每張票合併前先給你一段說明，你同意才合併。你判斷的是行為是不是你要的、業務邏輯有沒有被理解錯；程式對不對是審查與檢查的事。</span></li>
+      <li><b>3</b><span><strong>合併前同意。</strong>每張票合併前先給你一段說明，你同意才合併。不同意時，你的意見當成一輪審查交回實作的 session，修完再寫一次說明。你判斷的是行為是不是你要的、業務邏輯有沒有被理解錯；程式對不對是審查與檢查的事。</span></li>
     </ul>
     <p>另外三種情況你也會被找：派工方停下來時、同一件「票沒告訴我的事」在第二張票又出現時、功能收尾時（手動測試、部署、同意合回 main、回顧）。</p>
   </section>
@@ -307,7 +307,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <p>一次做一張。一張票 = 從功能分支開的一條分支 + 一個 MR + 一個新視窗的 session。</p>
     <figure>
       <div class="canvas">
-        <svg viewBox="0 0 728 706" role="img" aria-label="loop：派工的 session 讀 tracker、檢查開工條件、開新視窗；實作的 session 照六條規則做，不清楚就停下來問你；開 MR 貼回報後進審查；前六條成立後派工方寫合併前的說明，你同意後合併、關票、關視窗、刪分支，收尾後回到最上面做下一張；票都關了就進 wrap-up。">
+        <svg viewBox="0 0 728 706" role="img" aria-label="loop：派工的 session 讀 tracker、檢查開工條件、開新視窗；實作的 session 照六條規則做，不清楚就停下來問你；開 MR 貼回報後進審查；前六條成立後派工方寫合併前的說明，你同意後合併、關票、關視窗、刪分支，不同意時你的意見當成一輪審查交回實作的 session，收尾後回到最上面做下一張；票都關了就進 wrap-up。">
           <defs>
             <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
             <marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahh" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -349,6 +349,8 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <line class="e h" x1="236" y1="428" x2="490" y2="428" marker-end="url(#h2)"/>
           <g class="n-human"><rect x="494" y="406" width="210" height="44" rx="6"/><text class="t" x="599" y="425" text-anchor="middle">看說明，同意</text><text class="s" x="599" y="441" text-anchor="middle">行為與業務邏輯對不對</text></g>
           <path class="e h" d="M599,450 V500 H238" marker-end="url(#h2)"/>
+          <text class="lbl" x="608" y="468">不同意：你的意見</text>
+          <text class="lbl" x="608" y="482">當一輪審查交回</text>
 
           <g class="n-ok"><rect x="24" y="478" width="210" height="44" rx="6"/><text class="t" x="129" y="497" text-anchor="middle">合併、關票</text><text class="s" x="129" y="513" text-anchor="middle">關視窗、刪分支，一個動作做完</text></g>
           <line class="e" x1="129" y1="522" x2="129" y2="548" marker-end="url(#a2)"/>
@@ -364,7 +366,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <circle class="tok" r="5.5"><animateMotion dur="14s" repeatCount="indefinite" path="M129,68 V140 H364 V212 H129 V572"/></circle>
         </svg>
       </div>
-      <figcaption>橘色的線是你與流程之間的往來。收尾後還有票，就沿左邊的線回到最上面做下一張。審查由派工方開全新的 subagent 做，不佔視窗。實作的視窗從開工一直開到合併，審查要改的地方交回同一個 session。</figcaption>
+      <figcaption>橘色的線是你與流程之間的往來。收尾後還有票，就沿左邊的線回到最上面做下一張。審查由派工方開全新的 subagent 做，不佔視窗。實作的視窗從開工一直開到合併，審查要改的地方交回同一個 session。你不同意說明時也一樣：意見當成一輪審查交回去，修完再寫一次說明。</figcaption>
     </figure>
     <div class="notes">
       <div>
@@ -384,7 +386,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <li>自己的分支 <code>ticket-票號</code>，commit 帶票號</li>
           <li>寫明要用測試驗的條件，diff 裡要有那個測試</li>
           <li>不清楚或有兩種做法，停下來問</li>
-          <li>跑檢查指令，過了才回報</li>
+          <li>跑檢查指令，過了才回報完成；同一個失敗修三次還在，就回報沒做完，停下來等你一起查</li>
           <li>回報貼在 MR，格式固定</li>
         </ol>
       </div>
@@ -428,6 +430,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <li>回報說沒做完；等太久沒回報</li>
           <li>工作目錄有沒 commit 的修改</li>
           <li>有上一輪沒收的 worktree 或視窗</li>
+          <li>送給實作 session 的訊息被扣住或拒收</li>
           <li>下一張是標明要人做的票</li>
           <li>修正兩輪還有沒收完的</li>
           <li>對照表裡沒有的狀況</li>
@@ -477,7 +480,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <circle class="tok" r="5.5"><animateMotion dur="9s" repeatCount="indefinite" path="M88,54 H586 V174 H416"/></circle>
         </svg>
       </div>
-      <figcaption>兩軸是「有沒有照規範」與「有沒有照票做」，分開審、分開回報。每個發現要附上它違反的那一句；沒有成文規範的部分，審查不自己推測風格。</figcaption>
+      <figcaption>兩軸是「有沒有照規範」與「有沒有照票做」，分開審、分開回報。每個發現要附上它違反的那一句；沒有成文規範的部分，審查不自己推測風格。「最多修正兩輪」算的是審查與實作之間的來回；你不同意合併前說明而帶回來的那一輪不算在內。</figcaption>
     </figure>
     <div class="notes">
       <div>
