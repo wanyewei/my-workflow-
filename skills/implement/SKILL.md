@@ -13,7 +13,7 @@ Paths below are relative to this skill's base directory. The project file is the
 
 1. **Start from the ticket's description** and the documents the project file points to. The description is the current version of everything decided; comments are history. When the description cannot be understood that way, ask (rule 4).
 2. **Work on `ticket-<number>`**, cut from the feature branch. Every commit subject carries the ticket number, in the repo's own subject format.
-3. **A criterion marked `(unit test)` or `(browser check)` has that test in the diff.** Expected values come from the ticket and the requirements file.
+3. **A criterion marked `(unit test)` or `(browser check)` has that test in the diff.** Expected values come from the ticket.
 4. **When the ticket is unclear, or two approaches both fit, ask and stop.** Follow `../../reference/question.md`. Your recommendation goes in the question; the work waits for the answer.
 5. **Run the check command.** Report when it passes. Keep every check as strict as you found it.
 6. **Report on the merge request**, in the format of `../../reference/report.md`.
@@ -24,10 +24,10 @@ Stay inside the ticket: what is under Not in this ticket and what the project fi
 
 1. Read the ticket's description, then the project file and the documents it points to that bear on this ticket.
 2. Create the branch. Build the ticket.
-3. Change every document under Docs to update, the requirements file and the system map included, in this branch.
+3. Change every document under Docs to update, the system map included, in this branch.
 4. Tick each acceptance criterion in the description as you check it in the way it states. Leave `(person)` boxes for the person.
 5. Run the check command until it passes.
-6. Push the branch and open a merge request into the feature branch, its title starting with the ticket number.
+6. Push the branch and open a merge request into the feature branch, its title starting with the ticket number, its description written with the `pr` skill.
 7. Post the report. Then wait in this session.
 
 ## After the report

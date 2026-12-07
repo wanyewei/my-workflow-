@@ -15,9 +15,9 @@ Paths below are relative to this skill's base directory. The project file is the
 
 1. **Reconcile.** Every child ticket listed on the parent is closed, or says where it moved. Done when you can show the person the list with a state beside each.
 
-2. **Review the whole feature.** Open the merge request from the feature branch to the main branch. Run one full review as `../../reference/review.md` describes, with the main branch as the fixed point and the requirements file as the spec. This review looks for what no single ticket could show: terms and patterns that disagree across tickets, and requirements that no longer match the code.
+2. **Review the whole feature.** Open the merge request from the feature branch to the main branch. Run one full review as `../../reference/review.md` describes, with the main branch as the fixed point, and the spec ticket together with the system map as the spec. This review looks for what no single ticket could show: terms and patterns that disagree across tickets, and a spec or a system map that no longer matches the code.
 
-3. **Findings become tickets.** Each goes through `write-tickets` to ready and through `dispatch`. Return here when they are merged, and verify them on the feature's merge request.
+3. **Findings become tickets**, written to the checklist in `../../reference/ticket.md`, and go through `dispatch`. Return here when they are merged, and verify them on the feature's merge request.
 
 4. **The person's tickets.** Tickets labelled `ready-for-human` (manual testing, deployment) are the person's. List them, with what each needs, and wait.
 
@@ -29,17 +29,8 @@ Paths below are relative to this skill's base directory. The project file is the
    - the number of fix rounds;
    - every time the dispatching side stopped, and why.
 
-   Put them in one list. Give every entry exactly one written outcome:
+   Write them as one numbered list and show it to the person. Ask them to run `/mattpocock-skills:retro` on this feature with that list as its starting candidates. The retro is finished when no entry on the list lacks a written outcome, "nothing, because…" included.
 
-   | Outcome | When |
-   | --- | --- |
-   | an automated check | a fixed pattern a linter or test can catch; preferred over a rule |
-   | a change to a standard or to this workflow | a judgement call that will come up again; states the failure behind it; the person approves |
-   | a change to the ticket checklist or the project file | the ticket or the project file did not say it |
-   | nothing | with the reason: happened once, cannot happen again |
+   Then, from the counts, ask the person whether two defaults should change: stopping for every question, and approving every brief.
 
-   Done when no entry lacks an outcome. Then, from the counts, ask the person whether two defaults should change: stopping for every question, and approving every brief.
-
-   The list holds only what a session noticed. What nobody noticed is found by the review and by the person's testing.
-
-7. **Apply and tidy.** Carry out the outcomes. Cut your memory of this feature down to a few lines that point at the requirements file and the parent ticket. When people outside the repo need the requirements, publish a copy generated from the repo file, marked with its date and "the original is in the repo". Close the parent ticket.
+7. **Apply and tidy.** Carry out the outcomes. Cut your memory of this feature down to a few lines that point at the spec ticket and the system map. Close the spec ticket.

@@ -22,7 +22,7 @@ The dispatching side brings open questions to the person one at a time, in the p
    - `after discussion`: there was back and forth first;
    - `chose otherwise`.
 2. Bring the description's Decisions up to date.
-3. Change the requirements file only when the feature's behaviour changed.
+3. When a flow or a business rule changed, add the system map to the ticket's Docs to update.
 4. Read the descriptions of the other open tickets of this feature. Rewrite any the decision touches, each with its own `[flow] answer` comment.
 5. Restore the label the ticket had before the question.
 

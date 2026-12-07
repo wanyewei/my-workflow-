@@ -24,7 +24,7 @@ A **marker** is the fixed first line of a comment. Agents and scripts match on i
 | Marker | Posted on | By | Says |
 | --- | --- | --- | --- |
 | `[flow] started` | ticket | dispatching side | session name, branch, model |
-| `[flow] ready-check` | ticket | ticket writer | the five conditions, each pass or fail |
+| `[flow] ready-check` | ticket | dispatching side | the five conditions, each pass or fail |
 | `[flow] question` | ticket | whoever asks | one question; see `question.md` |
 | `[flow] answer` | ticket | whoever received it | the choice, the reason, how it was reached |
 | `[flow] report` | merge request | implementing session | see `report.md` |

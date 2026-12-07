@@ -9,7 +9,6 @@ Everything that differs per project. When this file and the workflow disagree, t
 
 ## Where things are
 
-- **Requirements**: `<folder of Markdown files>`
 - **System map**: `<file>`
 - **Standards the review reads**: `<files>`; areas with no written standard: `<areas, or none>`
 - **Glossary and decision records**: see `docs/agents/domain.md`
@@ -31,9 +30,11 @@ Everything that differs per project. When this file and the workflow disagree, t
 
 - `<paths, systems or actions an agent asks about first>`
 
-## Before design work
+## Design to tickets
 
-Read this section before talking a new request through.
+Read this section before talking a new request through, writing its spec, or slicing it into tickets.
+
+The flow is the existing one: `wayfinder` when the work is big, then `grill-with-docs`, `to-spec`, `to-tickets`. The spec is the ticket `to-spec` publishes. These lines add to those skills.
 
 **Size.** After the first rough round, report which of these hold:
 
@@ -52,6 +53,18 @@ With two or more, recommend charting the work as a map of decision tickets (`way
 | write to an external system | what it really accepts: which fields exist, which are required, what it refuses |
 | rely on a behaviour of an external system | the result of really doing it once |
 
-Use throwaway read-only scripts; run read-only queries freely. Ask before a trial that writes, and list what it creates. Record with each decision the fact it rests on and the date it was checked. When the answer to a question depends on an external system, look it up before settling the question.
+Use the `research` skill for facts and the `prototype` skill to get an external interface working first. Run read-only queries freely. Ask before a trial that writes, and list what it creates. Record with each decision the fact it rests on and the date it was checked. When the answer to a question depends on an external system, look it up before settling the question.
 
 **The diagram.** When the design is settled, draw the feature's sequence diagram into the system map and go through it with the person. Tickets come after the person agrees to it.
+
+**Tickets.** Besides the slicing skill's own sections, every ticket carries:
+
+- **Decisions**: what is settled for this ticket and why; a link when the spec or a decision record already says it.
+- **Where on the map**: the step of the diagram this ticket changes, or "no flow changes".
+- **Docs to update**: every document that changes with the ticket, the system map included; "none" written out.
+- **Not in this ticket**: what is left out, each with the ticket that covers it or "will not be done".
+- **Model**: the model suggested for the implementing session.
+
+Every acceptance criterion ends with how it is checked: `(unit test)`, `(browser check)` or `(person)`.
+
+A ticket can be finished by reading only that ticket: the session that implements it took no part in this conversation. The description is always the current version; a changed decision is rewritten there and noted in a comment.

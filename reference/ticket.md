@@ -4,14 +4,16 @@ A ticket can be finished by reading only that ticket. An agent that took no part
 
 ## Description
 
+Parent, What to build, Acceptance criteria and Blocked by come from the slicing skill's own template. The rest are this workflow's additions.
+
 | Section | Holds |
 | --- | --- |
 | Parent | the ticket above it |
 | What to build | the behaviour, as a user would see it |
-| Decisions | what is settled for this ticket and why. A review does not raise these again. A requirement-level decision is a link into the requirements file |
+| Decisions | what is settled for this ticket and why. A review does not raise these again. A decision recorded in the spec or a decision record is a link to it |
 | Where on the map | which step of which diagram in the system map this ticket changes, or "no flow changes" |
 | Acceptance criteria | checkboxes; each ends with how it is checked: `(unit test)`, `(browser check)` or `(person)` |
-| Docs to update | every document that changes with this ticket, the requirements file and the system map included; "none" is written out |
+| Docs to update | every document that changes with this ticket, the system map included; "none" is written out |
 | Not in this ticket | what is left out; each item names the ticket that covers it, or says "will not be done" |
 | Blocked by | tickets that must close first; "none" is written out |
 | Model | the model suggested for the implementing session |
@@ -20,7 +22,7 @@ A ticket can be finished by reading only that ticket. An agent that took no part
 
 When a decision changes, rewrite the description, then post a `[flow] answer` comment saying what changed and why. Both, every time. Comments are the history.
 
-A change the ticket makes to the requirements is written back to the requirements file, in the ticket's own merge request. A closed ticket is history; the requirements file is what the feature does now.
+A change the ticket makes to a flow or a business rule is written to the system map, in the ticket's own merge request. A closed ticket is history; the system map is what the system does now.
 
 ## Ready
 
@@ -32,7 +34,7 @@ All five hold before the label becomes `ready-for-agent`:
 4. Docs to update is filled in.
 5. Every acceptance criterion says how it is checked.
 
-Post the result as a `[flow] ready-check` comment, one line per condition. A ticket that fails one is labelled `needs-info`, and the comment names what is missing.
+The dispatching side checks these before it starts a ticket, and posts the result as a `[flow] ready-check` comment, one line per condition. A ticket that fails one is labelled `needs-info`, and the comment names what is missing.
 
 ## Checkboxes
 

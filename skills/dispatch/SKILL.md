@@ -41,10 +41,11 @@ One ticket is in progress at a time.
 
 ## Start
 
-1. Update the working folder to the feature branch's tip.
-2. Post `[flow] started` on the ticket with the session name, the branch and the model; set the label to `flow:implementing`.
-3. Open the implementing session in its own window: `../../scripts/launch.sh <repo> <ticket> <model> <session name> "<allowed tools from the project file>"`.
-4. Wait: run `../../scripts/wait.sh` in the background with the project's waiting limit, the session name, and the tracker command that prints the merge request's comments for `ticket-<number>`.
+1. Run the ready check in `../../reference/ticket.md` on the ticket and post `[flow] ready-check`. A ticket that fails is labelled `needs-info` with the missing item named, and is a **stop**.
+2. Update the working folder to the feature branch's tip.
+3. Post `[flow] started` on the ticket with the session name, the branch and the model; set the label to `flow:implementing`.
+4. Open the implementing session in its own window: `../../scripts/launch.sh <repo> <ticket> <model> <session name> "<allowed tools from the project file>"`.
+5. Wait: run `../../scripts/wait.sh` in the background with the project's waiting limit, the session name, and the tracker command that prints the merge request's comments for `ticket-<number>`.
 
 A small fix ticket, whose every decision is on the ticket, may instead run as a subagent in this session: give it the ticket number and the path of the `implement` skill's `SKILL.md`. One at a time.
 
@@ -79,7 +80,7 @@ Once the person approves, as one action:
 
 Then tidy:
 
-1. **Everything left undone has a ticket.** Each item under the ticket's Not in this ticket and under the report's "Left for later" names a ticket or says "will not be done". Create the missing tickets, through the ready check.
+1. **Everything left undone has a ticket.** Each item under the ticket's Not in this ticket and under the report's "Left for later" names a ticket or says "will not be done". Create the missing tickets to the checklist in `../../reference/ticket.md`.
 2. **Created outside the repo.** Post `[flow] created` from the report's list: what exists in external systems, removed or not, who removes the rest.
 3. **Memory.** Delete progress about this ticket from your memory files.
 4. **Handover documents** state the present situation only.
@@ -90,6 +91,7 @@ Then tidy:
 Stop and tell the person, in one message that says what you saw and what you recommend:
 
 - the check command fails;
+- a ticket fails the ready check;
 - the report says `not finished`;
 - the working folder has uncommitted changes;
 - the waiting limit passed with no report, or the session ended without one;

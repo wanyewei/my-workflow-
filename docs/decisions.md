@@ -8,7 +8,7 @@ Two flows and one hand-over between them.
 
 | | Flow one: design to tickets | Flow two: the loop |
 | --- | --- | --- |
-| Holds | the size check, the interview, real data, the requirements file, the tickets | dispatch, implement, review, fix, merge, tidy; one ticket per turn of the loop, and the wrap-up as the last turn |
+| Holds | the existing flow, unchanged: map the work when it is big, the interview, the spec, the slices | dispatch, implement, review, fix, merge, tidy; one ticket per turn of the loop, and the wrap-up as the last turn |
 | Led by | the person, present throughout | the agent, following the table; the person comes in at fixed points |
 | Runs on | conversation | the state on the tracker |
 | Produces | tickets labelled ready | merged code |
@@ -24,7 +24,9 @@ Where the person comes into the loop:
 5. Something a session was not told shows up in a second ticket: decide whether it becomes a rule.
 6. The wrap-up: manual testing, deployment, approving the merge to the main branch, the retro.
 
-This workflow sits on top of an existing set of skills for the interview, slicing tickets, the two-axis review and the retro, and adds what the failures below call for. It does not use that set's own dispatcher, which runs background subagents in worktrees and reviews once at the end.
+Flow one is an existing set of skills used as it is: `wayfinder` when the work is big, `grill-with-docs`, `to-spec`, `to-tickets`. This workflow adds no skill to it, only a few lines in the project file that those skills read: the size signals, real data first, the diagram walk-through, and the extra sections a ticket carries. Flow two is this workflow's own. It reuses that set's two-axis review, retro, research, prototype and merge request description, and does not use its dispatcher, which runs background subagents in worktrees and reviews once at the end.
+
+An earlier draft gave flow one a skill of its own and a requirements file beside the spec. Both repeated what the existing flow already does, and the person pointed it out.
 
 ## Stage 0: preparing a project
 
@@ -46,7 +48,7 @@ It names the check command, where the coding standards and domain docs are, and 
 
 ### A system map in the repo
 
-One component diagram (the browser, the server, each external system, and what each is responsible for), one sequence diagram per main feature, and the business rules as links into the requirements file. Diagrams are text, so they are versioned with the code and rendered by the tracker.
+One component diagram (the browser, the server, each external system, and what each is responsible for), one sequence diagram per main feature, and the business rules, one line each. Diagrams are text, so they are versioned with the code and rendered by the tracker.
 
 It is made once when the project is prepared. When a ticket changes a flow, the map is under that ticket's Docs to update, and the review checks it.
 
@@ -102,15 +104,16 @@ Why: the first time the person saw how a ticket worked was after it was built. U
 
 | Content | Home | Elsewhere |
 | --- | --- | --- |
-| Requirements: what the feature does, screens, fields, rules | a Markdown file in the repo, changed in the same merge request as the code | a copy is published for people outside the repo only when they need to read it, generated from the repo file, marked with its date and "the original is in the repo" |
-| Why a decision was made | the repo's decision records and glossary | not repeated |
+| What this request will build | the spec: one ticket on the tracker, written by `to-spec`, parent of the slices. Once the slices exist it is no longer edited | a copy is published for people outside the tracker only when they need to read it, marked with its date |
+| What the system does now: flows and business rules | the system map in the repo, changed in the same merge request as the code | not repeated |
+| Why a decision was made, what a term means | the repo's decision records and glossary, written during the interview | not repeated |
 | How one ticket is carried out, what a review changed | the ticket and its comments | not repeated |
 | The person's own notes | wherever they keep them | agents do not depend on them |
 | The agent's project memory | links to the homes above, and facts found nowhere else | cut down to a few lines when the feature is done |
 
-When the people who sign off on requirements comment or edit in a shared document system, the requirements for that request live there instead, and every ticket lists that document as one to update.
+There is no requirements document beside these. Field lists and option tables live in the code and its tests.
 
-Why: one request had its requirements in a shared online document, its decisions in tickets, in personal notes and in the agent's memory. A decision that changed three times had to be changed in every place each time. One ticket changed behaviour and the requirements document was not updated; a review found it later, and eight places had to be corrected. The memory copy grew to 33 entries, several of them "replaces entry N". The document tool could only replace the whole document, so every small edit resent all of it.
+Why: one request had its requirements in a shared online document, its decisions in tickets, in personal notes and in the agent's memory. A decision that changed three times had to be changed in every place each time. One ticket changed behaviour and the requirements document was not updated; a review found it later, and eight places had to be corrected. The memory copy grew to 33 entries, several of them "replaces entry N". The document tool could only replace the whole document, so every small edit resent all of it. That document repeated the spec, the decision records and the code; with it gone there is one place fewer to keep in step.
 
 ## Stage 2: tickets
 
@@ -127,13 +130,13 @@ Checklist for the description:
 | Decisions | what is settled for this ticket and why; a review does not raise these again. Requirement-level decisions are linked, not copied |
 | Acceptance criteria | each one says how it is checked: unit test, browser check, or a person doing it |
 | Where on the map | which step of which diagram in the system map this ticket changes, or "no flow changes" |
-| Docs to update | every document that changes with this ticket, the requirements file included; "none" is written out |
+| Docs to update | every document that changes with this ticket, the system map included; "none" is written out |
 | Not in this ticket | what is left out, each item with the ticket that covers it or "will not be done" |
 | Blocked by | tickets that must close first |
 
 The description is always the current version. When a decision changes, the description is rewritten and a comment says what changed and why. Comments are the history: changes, questions and answers, the implementation report, review results.
 
-A change the ticket makes to the requirements is written back to the requirements file. Nobody reads a closed ticket to find out what the feature does.
+A change the ticket makes to a flow or a business rule is written to the system map, in the ticket's own merge request. Nobody reads a closed ticket to find out what the feature does.
 
 Ready to start, all five:
 
@@ -182,7 +185,7 @@ A comment on the merge request, marker on the first line, in six parts:
 
 1. One sentence: what a user can now do, or which behaviour changed.
 2. Where it sits on the map: the feature's sequence diagram with the changed steps marked; before and after when the flow changed, "no flow changes" when it did not.
-3. The business rule it carries out, in plain words, linked to its place in the requirements file. Concepts outside the person's field are tied to ones inside it.
+3. The business rule it carries out, in plain words, as the system map states it. Concepts outside the person's field are tied to ones inside it.
 4. How to try it, in three steps or fewer. With one ticket at a time the work is in the main folder, so the person can try it before the merge.
 5. What the review found and what became of each finding.
 6. The one or two places most likely to be wrong or hardest to undo.
@@ -248,7 +251,7 @@ Three things send a question to the person: the implementing session finds the t
 - The question is one comment on the ticket, marker on the first line, and the ticket's label changes to waiting for the person. Each question can be read on its own: what is asked with a line or two of background, the options and what each leads to, the asker's recommendation and why.
 - The session that asked stops and waits. It does not go ahead on its own recommendation.
 - The dispatching side brings the questions to the person one at a time. The person may also answer in the implementing session's window; whoever receives the answer records it.
-- The answer is recorded as a comment on the ticket with its marker, saying what was chosen and why, and one of: taken as recommended, taken after discussion, chose otherwise. The description's Decisions is brought up to date. The requirements file changes only if the feature's behaviour changed.
+- The answer is recorded as a comment on the ticket with its marker, saying what was chosen and why, and one of: taken as recommended, taken after discussion, chose otherwise. The description's Decisions is brought up to date. When a flow or a business rule changed, the system map joins the ticket's Docs to update.
 - When recording, the other open tickets are checked; one the decision touches has its description changed too.
 
 Revisit "stop and wait" at a range wrap-up once the counts exist. Going ahead on reversible choices and confirming before the merge is the alternative; it fits only if "taken as recommended" with no discussion is the usual answer.
@@ -301,12 +304,12 @@ Why: a part left out of a ticket stayed as one sentence in a comment. Test recor
 In order:
 
 1. Reconcile: every child ticket listed on the parent is closed, or says where it moved.
-2. Open the merge request from the feature branch to the main branch and review the whole feature once, by the same rules as a ticket's review. The spec axis is checked against the requirements file, not against single tickets.
+2. Open the merge request from the feature branch to the main branch and review the whole feature once, by the same rules as a ticket's review. The spec axis is checked against the spec and the system map, not against single tickets.
 3. Findings become tickets and go through stage 3.
 4. The person does the tickets marked for a person: manual testing, deployment.
 5. Merge to the main branch, by the dispatching side once the person agrees.
-6. Retro, with the person. Inputs, all collected by marker: the "what I was not told" entries, the counts of how decisions were answered, the number of fix rounds per ticket, each time the dispatching side stopped and why. Every entry ends with one written outcome: an automated check, a change to a standard or to this workflow (with the failure behind it, approved by the person), a change to the ticket checklist or the project file, or nothing with the reason. The retro is finished when no entry lacks an outcome.
-7. Apply the outcomes; cut the agent's memory for this feature down to a few lines; publish a copy of the requirements if others need to read it.
+6. Retro, with the person, run with the existing `retro` skill. This workflow supplies its input as one list, all collected by marker: the "what I was not told" entries, the counts of how decisions were answered, the number of fix rounds per ticket, each time the dispatching side stopped and why. The retro is finished when no entry on the list lacks a written outcome.
+7. Apply the outcomes; cut the agent's memory for this feature down to a few lines.
 
 Limit of the retro's input: a session does not write down what it never noticed. Those are found by the review and by the person's testing.
 

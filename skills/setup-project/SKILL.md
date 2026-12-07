@@ -24,14 +24,14 @@ Paths below are relative to this skill's base directory.
 
 6. **System map.** When the repo has none, draw one from the code as `../../reference/system-map.md` describes, and go through it with the person diagram by diagram. Done when the person has agreed to each diagram.
 
-7. **Project file.** Write `docs/agents/workflow.md` from `../../reference/project-file.md`, every placeholder filled. Keep its "Before design work" section whole. Show the person the draft before writing.
+7. **Project file.** Write `docs/agents/workflow.md` from `../../reference/project-file.md`, every placeholder filled. Keep its "Design to tickets" section whole. Show the person the draft before writing.
 
 8. **Pointer.** In the `## Agent skills` block of the repo's `CLAUDE.md` or `AGENTS.md` (whichever exists), add:
 
    ```markdown
    ### Workflow
 
-   Check command, where requirements and the system map live, what to leave alone, and what to do before design work. See `docs/agents/workflow.md`.
+   Check command, where the system map lives, what to leave alone, and what design, spec and tickets carry in this repo. Read before talking a request through, slicing tickets, or implementing one. See `docs/agents/workflow.md`.
    ```
 
 Finish by telling the person what is set, what is still missing (CI, written standards for some area), and that the next step for a new request is the design interview.
