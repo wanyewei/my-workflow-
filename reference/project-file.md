@@ -55,6 +55,8 @@ With two or more, recommend charting the work as a map of decision tickets (`way
 
 Get it with `research` or `prototype`. Run read-only queries freely. Ask before a trial that writes, and list what it creates. Record with each decision the fact it rests on and the date it was checked. When the answer to a question depends on an external system, look it up before settling the question.
 
+Before the spec is written, list every read, write and relied-on behaviour of every external system the request touches. Mark each line "real data in hand" with the date it was checked, or "not yet", and show the list to the person. The spec is written once no line says "not yet".
+
 **The diagram.** When the design is settled, draw the feature's sequence diagram into the system map and go through it with the person. Tickets come after the person agrees to it.
 
 **Tickets.** Besides the slicing skill's own sections, every ticket carries:
