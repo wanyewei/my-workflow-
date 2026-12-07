@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dev-workflow 開發流程</title>
+<style>
+/* Layout：單欄閱讀寬度；全貌 → 三張細節圖 → 清單。圖在可橫捲的容器內 */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --fg: #18202c; --muted: #5a6575; --line: #cfd6e0;
+  --cmd: #23468a; --cmd-fg: #ffffff; --human: #9a5f00; --token: #e08a00;
+  --ok: #2c7a4b; --warn: #b3261e; --native: #6b46c1;
+  --font-body: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11151b; --surface: #19202a; --fg: #e3e8ef; --muted: #98a3b3; --line: #343e4c;
+    --cmd: #6f9cf0; --cmd-fg: #0b1222; --human: #e2a943; --token: #ffb52e;
+    --ok: #5cc489; --warn: #f2786e; --native: #b69cf0; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 16px 64px; display: grid; gap: 48px; }
+header { display: grid; gap: 16px; }
+h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: .01em; }
+h2 { margin: 0; font-size: 19px; font-weight: 700; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+h2 .no { font-family: var(--font-mono); font-size: 14px; color: var(--muted); font-weight: 500; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); }
+code { font-family: var(--font-mono); font-size: .88em; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 14px; border-radius: 3px; flex: none; }
+.sw.cmd { background: var(--cmd); }
+.sw.human { border: 1.5px solid var(--human); background: var(--surface); }
+.sw.agent { border: 1.5px dashed var(--muted); }
+.sw.warn { border: 1.5px solid var(--warn); }
+.sw.ok { border: 1.5px solid var(--ok); }
+.sw.tok { width: 10px; height: 10px; border-radius: 50%; background: var(--token); }
+button.motion { font: inherit; font-size: 13px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+button.motion:hover { border-color: var(--muted); }
+button:focus-visible { outline: 2px solid var(--cmd); outline-offset: 2px; }
+
+nav ol { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+nav a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); }
+nav a:hover { border-color: var(--fg); }
+
+section { display: grid; gap: 14px; }
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.canvas { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; padding: 16px; }
+.canvas svg { display: block; width: 100%; height: auto; min-width: 620px; }
+figcaption { font-size: 13.5px; color: var(--muted); max-width: 72ch; }
+
+/* SVG 元件 */
+svg text { font-family: var(--font-body); }
+.n-cmd rect { fill: var(--cmd); }
+.n-cmd .c { fill: var(--cmd-fg); font-family: var(--font-mono); font-size: 13px; font-weight: 500; }
+.n-cmd .s { fill: var(--cmd-fg); opacity: .8; font-size: 11px; }
+.n-agent rect { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.n-human rect { fill: var(--surface); stroke: var(--human); stroke-width: 1.6; }
+.n-ok rect { fill: none; stroke: var(--ok); stroke-width: 1.6; }
+.n-ok .t { fill: var(--ok); font-weight: 500; }
+.n-warn rect { fill: none; stroke: var(--warn); stroke-width: 1.6; }
+.n-warn .t { fill: var(--warn); font-weight: 500; }
+.t { fill: var(--fg); font-size: 13px; }
+.s { fill: var(--muted); font-size: 11px; }
+.lbl { fill: var(--muted); font-size: 11px; }
+.lane { fill: var(--muted); font-size: 12px; font-weight: 500; }
+.e { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.ah { fill: var(--muted); }
+.e.h { stroke: var(--human); }
+.ahh { fill: var(--human); }
+.grp rect { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 4; }
+.tok { fill: var(--token); stroke: var(--surface); stroke-width: 2; }
+.badge rect { fill: var(--surface); stroke-width: 1.3; }
+.badge text { font-size: 10px; font-weight: 500; text-anchor: middle; }
+.badge.mine rect { stroke: var(--ok); } .badge.mine text { fill: var(--ok); }
+.badge.ext rect { stroke: var(--muted); } .badge.ext text { fill: var(--muted); }
+.pill { display: inline-block; font-size: 11px; font-weight: 500; line-height: 16px; padding: 0 7px; border-radius: 4px; border: 1.3px solid; background: var(--surface); }
+.pill.mine { color: var(--ok); } .pill.ext { color: var(--muted); }
+
+.touch { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.touch li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; }
+.touch b { font-family: var(--font-mono); color: var(--human); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px 32px; }
+.notes h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; }
+.notes ul, .notes ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.65; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.tab { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.65; }
+.tab th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.tab td { vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.tab tr:last-child td { border-bottom: 0; }
+.tab td:first-child { white-space: nowrap; }
+.tab td:first-child code { color: var(--ok); font-weight: 500; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>dev-workflow 開發流程</h1>
+    <p class="lede">兩個流程：設計到拆票由你主導，用現有的 skill；之後的 loop 由 agent 一張票一張票跑，你只在固定的地方進來。兩者之間只靠一樣東西交接：可以開工的票。2026-12-07 定案，還沒有實際跑過一個需求。</p>
+    <div class="bar">
+      <ul class="legend">
+        <li><span class="sw cmd"></span>你下的指令（skill）</li>
+        <li><span class="sw human"></span>你要做的事</li>
+        <li><span class="sw agent"></span>agent 自己跑</li>
+        <li><span class="sw warn"></span>關卡：沒過就不往下</li>
+        <li><span class="sw ok"></span>完成的狀態</li>
+        <li><span class="sw tok"></span>票的走向</li>
+        <li><span class="pill mine">自製</span>dev-workflow</li>
+        <li><span class="pill ext">plugin</span>mattpocock-skills</li>
+      </ul>
+      <button class="motion" id="motion" type="button" aria-pressed="false">暫停動畫</button>
+    </div>
+    <nav aria-label="段落">
+      <ol>
+        <li><a href="#overview">全貌</a></li>
+        <li><a href="#design">細節①設計到拆票</a></li>
+        <li><a href="#loop">細節②loop 與介入點</a></li>
+        <li><a href="#review">細節③審查迴圈</a></li>
+        <li><a href="#wrap">功能收尾</a></li>
+        <li><a href="#state">進度寫在哪</a></li>
+        <li><a href="#skills">用到的 skill</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <section id="overview">
+    <h2><span class="no">全貌</span>兩個流程，中間只交接一樣東西</h2>
+    <figure>
+      <div class="canvas">
+        <svg viewBox="0 0 760 190" role="img" aria-label="全貌：setup-project 每個專案一次；設計到拆票由你主導；產出可以開工的票；loop 一次一張票，你在三個地方進來；最後 wrap-up 做功能收尾。">
+          <defs>
+            <marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="h0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahh" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <g class="n-cmd"><rect x="8" y="40" width="128" height="52" rx="6"/><text class="c" x="72" y="62" text-anchor="middle">/setup-project</text><text class="s" x="72" y="80" text-anchor="middle">每個專案一次</text></g>
+          <g class="badge mine"><rect x="92" y="32" width="38" height="15" rx="4"/><text x="111" y="43">自製</text></g>
+          <line class="e" x1="138" y1="66" x2="160" y2="66" marker-end="url(#a0)"/>
+
+          <g class="n-human"><rect x="162" y="40" width="128" height="52" rx="6"/><text class="t" x="226" y="62" text-anchor="middle">設計到拆票</text><text class="s" x="226" y="80" text-anchor="middle">你主導，用現有的 skill</text></g>
+          <line class="e" x1="292" y1="66" x2="314" y2="66" marker-end="url(#a0)"/>
+
+          <g class="n-ok"><rect x="316" y="40" width="128" height="52" rx="6"/><text class="t" x="380" y="62" text-anchor="middle">可以開工的票</text><text class="s" x="380" y="80" text-anchor="middle">唯一的交接</text></g>
+          <line class="e" x1="446" y1="66" x2="468" y2="66" marker-end="url(#a0)"/>
+
+          <g class="n-agent"><rect x="470" y="40" width="128" height="52" rx="6"/><text class="t" x="534" y="62" text-anchor="middle">loop</text><text class="s" x="534" y="80" text-anchor="middle">agent 跑，一次一張票</text></g>
+          <path class="e" d="M562,38 C562,8 506,8 506,38" marker-end="url(#a0)"/>
+          <text class="lbl" x="534" y="12" text-anchor="middle">下一張</text>
+          <line class="e" x1="600" y1="66" x2="622" y2="66" marker-end="url(#a0)"/>
+
+          <g class="n-cmd"><rect x="624" y="40" width="128" height="52" rx="6"/><text class="c" x="688" y="62" text-anchor="middle">/wrap-up</text><text class="s" x="688" y="80" text-anchor="middle">功能收尾</text></g>
+          <g class="badge mine"><rect x="708" y="32" width="38" height="15" rx="4"/><text x="727" y="43">自製</text></g>
+
+          <text class="lbl" x="318" y="158" text-anchor="end">你在 loop 裡進來的三個地方</text>
+          <g class="n-human"><rect x="330" y="134" width="112" height="40" rx="6"/><text class="t" x="386" y="159" text-anchor="middle">回答問題</text></g>
+          <g class="n-human"><rect x="456" y="134" width="156" height="40" rx="6"/><text class="t" x="534" y="159" text-anchor="middle">要人操作的驗收</text></g>
+          <g class="n-human"><rect x="626" y="134" width="126" height="40" rx="6"/><text class="t" x="689" y="159" text-anchor="middle">合併前同意</text></g>
+          <line class="e h" x1="386" y1="134" x2="500" y2="95" marker-end="url(#h0)"/>
+          <line class="e h" x1="534" y1="134" x2="534" y2="95" marker-end="url(#h0)"/>
+          <line class="e h" x1="689" y1="134" x2="568" y2="95" marker-end="url(#h0)"/>
+
+          <circle class="tok" r="5.5"><animateMotion dur="8s" repeatCount="indefinite" path="M72,66 H688"/></circle>
+        </svg>
+      </div>
+      <figcaption>實線框是你，虛線框是 agent 自己跑。loop 的進度全部寫在 tracker 上，所以派工的 session 隨時可以關掉重開。</figcaption>
+    </figure>
+    <ul class="touch">
+      <li><b>1</b><span><strong>回答問題。</strong>票沒寫清楚、有兩種都說得通的做法、或審查與實作意見不一致時，它會停下來等，不會自己選。一次一題，附選項與建議。</span></li>
+      <li><b>2</b><span><strong>要人操作的驗收。</strong>驗收條件寫明要人實際操作的，你操作過才打勾。有沒勾的就不能合併。</span></li>
+      <li><b>3</b><span><strong>合併前同意。</strong>每張票合併前先給你一段說明，你同意才合併。你判斷的是行為是不是你要的、業務邏輯有沒有被理解錯；程式對不對是審查與檢查的事。</span></li>
+    </ul>
+    <p>另外三種情況你也會被找：派工方停下來時、同一件「票沒告訴我的事」在第二張票又出現時、功能收尾時（手動測試、部署、同意合回 main、回顧）。</p>
+  </section>
+
+  <section id="design">
+    <h2><span class="no">細節①</span>設計到拆票</h2>
+    <p>現有的流程原樣使用，沒有加任何 skill。我們只在專案檔寫了三件要多做的事（標「專案檔」的三格），這些 skill 跑的時候會讀到。</p>
+    <figure>
+      <div class="canvas">
+        <svg viewBox="0 0 720 706" role="img" aria-label="設計到拆票：粗談一輪後判斷大小，中兩個以上訊號就先用 wayfinder；grill-with-docs 中途卡住時岔出去用 research 或 prototype；設計定了之後跟你走一遍時序圖，過真資料清單這一關，再 to-spec、to-tickets，產出可以開工的票。">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <g class="n-human"><rect x="120" y="16" width="200" height="40" rx="6"/><text class="t" x="220" y="41" text-anchor="middle">粗談一輪</text></g>
+          <line class="e" x1="220" y1="56" x2="220" y2="84" marker-end="url(#a1)"/>
+
+          <g class="n-warn"><rect x="120" y="86" width="200" height="48" rx="6"/><text class="t" x="220" y="107" text-anchor="middle">判斷大小</text><text class="s" x="220" y="124" text-anchor="middle">四個訊號中了幾個</text></g>
+          <g class="badge mine"><rect x="262" y="78" width="52" height="15" rx="4"/><text x="288" y="89">專案檔</text></g>
+          <line class="e" x1="322" y1="110" x2="418" y2="110" marker-end="url(#a1)"/>
+          <text class="lbl" x="370" y="103" text-anchor="middle">兩個以上</text>
+
+          <g class="n-cmd"><rect x="420" y="90" width="150" height="40" rx="6"/><text class="c" x="495" y="115" text-anchor="middle">/wayfinder</text></g>
+          <g class="badge ext"><rect x="520" y="82" width="44" height="15" rx="4"/><text x="542" y="93">plugin</text></g>
+          <text class="lbl" x="582" y="106">你決定要不要用</text>
+          <text class="lbl" x="582" y="122">地圖＋決定用的票</text>
+          <path class="e" d="M495,130 V196 H324" marker-end="url(#a1)"/>
+
+          <line class="e" x1="220" y1="134" x2="220" y2="178" marker-end="url(#a1)"/>
+          <text class="lbl" x="230" y="160">不到兩個</text>
+
+          <g class="n-cmd"><rect x="120" y="180" width="200" height="128" rx="6"/><text class="c" x="220" y="240" text-anchor="middle">/grill-with-docs</text><text class="s" x="220" y="260" text-anchor="middle">邊談邊寫 ADR / GLOSSARY</text></g>
+          <g class="badge ext"><rect x="270" y="172" width="44" height="15" rx="4"/><text x="292" y="183">plugin</text></g>
+
+          <line class="e" x1="322" y1="240" x2="418" y2="240" marker-start="url(#a1)" marker-end="url(#a1)"/>
+          <text class="lbl" x="370" y="233" text-anchor="middle">卡在事實</text>
+          <line class="e" x1="322" y1="288" x2="418" y2="288" marker-start="url(#a1)" marker-end="url(#a1)"/>
+          <text class="lbl" x="370" y="281" text-anchor="middle">要看實際行為</text>
+
+          <g class="n-cmd"><rect x="420" y="220" width="150" height="40" rx="6"/><text class="c" x="495" y="245" text-anchor="middle">/research</text></g>
+          <g class="badge ext"><rect x="520" y="212" width="44" height="15" rx="4"/><text x="542" y="223">plugin</text></g>
+          <g class="n-cmd"><rect x="420" y="268" width="150" height="40" rx="6"/><text class="c" x="495" y="293" text-anchor="middle">/prototype</text></g>
+          <g class="badge ext"><rect x="520" y="260" width="44" height="15" rx="4"/><text x="542" y="271">plugin</text></g>
+          <text class="lbl" x="582" y="244">文件、API 的規格</text>
+          <text class="lbl" x="582" y="292">外部系統先打通</text>
+
+          <line class="e" x1="220" y1="308" x2="220" y2="344" marker-end="url(#a1)"/>
+          <text class="lbl" x="230" y="330">設計定了</text>
+
+          <g class="n-human"><rect x="120" y="346" width="200" height="48" rx="6"/><text class="t" x="220" y="367" text-anchor="middle">走一遍時序圖</text><text class="s" x="220" y="384" text-anchor="middle">你同意才往下</text></g>
+          <g class="badge mine"><rect x="262" y="338" width="52" height="15" rx="4"/><text x="288" y="349">專案檔</text></g>
+          <text class="lbl" x="336" y="366">agent 畫出這個功能的流程</text>
+          <text class="lbl" x="336" y="382">畫進系統地圖</text>
+          <line class="e" x1="220" y1="394" x2="220" y2="424" marker-end="url(#a1)"/>
+
+          <g class="n-warn"><rect x="120" y="426" width="200" height="48" rx="6"/><text class="t" x="220" y="447" text-anchor="middle">真資料清單</text><text class="s" x="220" y="464" text-anchor="middle">有「還沒拿到」就不往下</text></g>
+          <g class="badge mine"><rect x="262" y="418" width="52" height="15" rx="4"/><text x="288" y="429">專案檔</text></g>
+          <text class="lbl" x="336" y="446">每個讀、寫、依賴的外部行為</text>
+          <text class="lbl" x="336" y="462">都要標「拿到了」與查的日期</text>
+          <line class="e" x1="220" y1="474" x2="220" y2="504" marker-end="url(#a1)"/>
+
+          <g class="n-cmd"><rect x="120" y="506" width="200" height="40" rx="6"/><text class="c" x="220" y="531" text-anchor="middle">/to-spec</text></g>
+          <g class="badge ext"><rect x="270" y="498" width="44" height="15" rx="4"/><text x="292" y="509">plugin</text></g>
+          <text class="lbl" x="336" y="522">對話收成 spec</text>
+          <text class="lbl" x="336" y="538">是 tracker 上的一張票，也是子票的上層</text>
+          <line class="e" x1="220" y1="546" x2="220" y2="576" marker-end="url(#a1)"/>
+
+          <g class="n-cmd"><rect x="120" y="578" width="200" height="40" rx="6"/><text class="c" x="220" y="603" text-anchor="middle">/to-tickets</text></g>
+          <g class="badge ext"><rect x="270" y="570" width="44" height="15" rx="4"/><text x="292" y="581">plugin</text></g>
+          <text class="lbl" x="336" y="594">拆成子票，寫明誰擋誰</text>
+          <text class="lbl" x="336" y="610">每張票多五節（寫在專案檔）</text>
+          <line class="e" x1="220" y1="618" x2="220" y2="648" marker-end="url(#a1)"/>
+
+          <g class="n-ok"><rect x="120" y="650" width="200" height="40" rx="6"/><text class="t" x="220" y="675" text-anchor="middle">可以開工的票</text></g>
+          <text class="lbl" x="336" y="674">接細節② loop</text>
+
+          <circle class="tok" r="5.5"><animateMotion dur="10s" repeatCount="indefinite" path="M220,36 V670" keyPoints="0;0.36;0.36;1" keyTimes="0;0.3;0.5;1" calcMode="linear"/></circle>
+          <circle class="tok" r="4" opacity=".75"><animateMotion dur="3.5s" repeatCount="indefinite" path="M322,240 H418 H322"/></circle>
+          <circle class="tok" r="4" opacity=".75"><animateMotion dur="4.4s" repeatCount="indefinite" path="M418,288 H322 H418"/></circle>
+        </svg>
+      </div>
+      <figcaption><code>/research</code> 與 <code>/prototype</code> 不是排在後面的步驟：談到一半卡住時岔出去，拿到結果再回來繼續談。答案要看外部系統實際行為的問題，一定要岔出去，才能定那一題。</figcaption>
+    </figure>
+    <div class="notes">
+      <div>
+        <h3>判斷大小的四個訊號</h3>
+        <ol>
+          <li>碰到外部系統，而且它的行為要查才知道</li>
+          <li>分成好幾期，或估計超過一週</li>
+          <li>要先讀好幾份別人寫的文件才能開始談</li>
+          <li>粗談一輪後，還有沒人答得出來的大問題</li>
+        </ol>
+      </div>
+      <div>
+        <h3>什麼算外部系統</h3>
+        <ul>
+          <li>第三方服務、別組的 API</li>
+          <li>資料庫裡已經存在的資料</li>
+          <li>別人手動寫的內容。這個最容易漏，因為看起來像自己的資料</li>
+        </ul>
+      </div>
+      <div>
+        <h3>東西各放哪裡</h3>
+        <ul>
+          <li><strong>這次要做什麼：</strong>spec，<code>/to-spec</code> 產生的票</li>
+          <li><strong>系統現在怎麼運作：</strong>系統地圖，放在 repo</li>
+          <li><strong>為什麼這樣決定、用語：</strong>ADR 與 glossary</li>
+          <li><strong>這張票怎麼做：</strong>票與它的留言</li>
+          <li>沒有另外一份需求文件</li>
+        </ul>
+      </div>
+      <div>
+        <h3>票多的五節</h3>
+        <ul>
+          <li><strong>Decisions：</strong>已經定的事與理由，審查不能再提</li>
+          <li><strong>Where on the map：</strong>改的是系統地圖上的哪一步</li>
+          <li><strong>Docs to update：</strong>要跟著改的文件，沒有就寫「無」</li>
+          <li><strong>Not in this ticket：</strong>不做的事，各自寫在哪張票或「不做」</li>
+          <li><strong>Model：</strong>建議用哪個模型</li>
+          <li>每條驗收條件後面寫怎麼驗：單元測試、瀏覽器檢查、要人操作</li>
+        </ul>
+      </div>
+    </div>
+    <p>票的原則：<strong>只讀這張票就能做完。</strong>實作的 session 沒有參與過設計的任何對話。描述永遠是現在的版本；決定改了，就改描述，再留言說改了什麼。</p>
+  </section>
+
+  <section id="loop">
+    <h2><span class="no">細節②</span>loop 與你的介入點</h2>
+    <p>一次做一張。一張票 = 從功能分支開的一條分支 + 一個 MR + 一個新視窗的 session。</p>
+    <figure>
+      <div class="canvas">
+        <svg viewBox="0 0 728 706" role="img" aria-label="loop：派工的 session 讀 tracker、檢查開工條件、開新視窗；實作的 session 照六條規則做，不清楚就停下來問你；開 MR 貼回報後進審查；前六條成立後派工方寫合併前的說明，你同意後合併、關票、關視窗、刪分支，收尾後回到最上面做下一張；票都關了就進 wrap-up。">
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahh" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <g class="grp"><rect x="14" y="30" width="230" height="604" rx="8"/><rect x="258" y="30" width="212" height="604" rx="8"/><rect x="484" y="30" width="230" height="604" rx="8"/></g>
+          <text class="lane" x="129" y="20" text-anchor="middle">派工的 session</text>
+          <text class="lane" x="364" y="20" text-anchor="middle">實作的 session（新視窗）</text>
+          <text class="lane" x="599" y="20" text-anchor="middle">你</text>
+
+          <g class="n-cmd"><rect x="24" y="46" width="210" height="44" rx="6"/><text class="c" x="129" y="65" text-anchor="middle">/dispatch</text><text class="s" x="129" y="81" text-anchor="middle">讀 tracker，照對照表找下一步</text></g>
+          <g class="badge mine"><rect x="190" y="38" width="38" height="15" rx="4"/><text x="209" y="49">自製</text></g>
+          <line class="e" x1="129" y1="90" x2="129" y2="116" marker-end="url(#a2)"/>
+
+          <g class="n-warn"><rect x="24" y="118" width="210" height="44" rx="6"/><text class="t" x="129" y="137" text-anchor="middle">檢查五條開工條件</text><text class="s" x="129" y="153" text-anchor="middle">通過就開新視窗</text></g>
+          <line class="e" x1="236" y1="140" x2="268" y2="140" marker-end="url(#a2)"/>
+
+          <g class="n-cmd"><rect x="270" y="118" width="188" height="44" rx="6"/><text class="c" x="364" y="137" text-anchor="middle">implement</text><text class="s" x="364" y="153" text-anchor="middle">照六條規則做</text></g>
+          <g class="badge mine"><rect x="414" y="110" width="38" height="15" rx="4"/><text x="433" y="121">自製</text></g>
+          <line class="e h" x1="460" y1="140" x2="492" y2="140" marker-start="url(#h2)" marker-end="url(#h2)"/>
+
+          <g class="n-human"><rect x="494" y="118" width="210" height="44" rx="6"/><text class="t" x="599" y="137" text-anchor="middle">回答問題</text><text class="s" x="599" y="153" text-anchor="middle">它停下來等，一次一題</text></g>
+
+          <line class="e" x1="364" y1="162" x2="364" y2="188" marker-end="url(#a2)"/>
+          <g class="n-agent"><rect x="270" y="190" width="188" height="44" rx="6"/><text class="t" x="364" y="209" text-anchor="middle">開 MR，貼實作回報</text><text class="s" x="364" y="225" text-anchor="middle">含「票沒告訴我的事」</text></g>
+          <path class="e" d="M268,212 H129 V260" marker-end="url(#a2)"/>
+
+          <g class="n-agent"><rect x="24" y="262" width="210" height="44" rx="6"/><text class="t" x="129" y="281" text-anchor="middle">審查</text><text class="s" x="129" y="297" text-anchor="middle">完整一輪，之後只驗修正（細節③）</text></g>
+          <line class="e" x1="236" y1="284" x2="268" y2="284" marker-start="url(#a2)" marker-end="url(#a2)"/>
+          <g class="n-agent"><rect x="270" y="262" width="188" height="44" rx="6"/><text class="t" x="364" y="281" text-anchor="middle">逐項回應、修正</text><text class="s" x="364" y="297" text-anchor="middle">改了／不成立／需要你決定</text></g>
+
+          <line class="e" x1="129" y1="306" x2="129" y2="332" marker-end="url(#a2)"/>
+          <g class="n-warn"><rect x="24" y="334" width="210" height="44" rx="6"/><text class="t" x="129" y="353" text-anchor="middle">確認前六條都成立</text><text class="s" x="129" y="369" text-anchor="middle">有沒勾的驗收條件就不往下</text></g>
+          <g class="n-human"><rect x="494" y="334" width="210" height="44" rx="6"/><text class="t" x="599" y="353" text-anchor="middle">做要人操作的驗收</text><text class="s" x="599" y="369" text-anchor="middle">操作過才打勾</text></g>
+          <line class="e h" x1="492" y1="356" x2="238" y2="356" marker-end="url(#h2)"/>
+
+          <line class="e" x1="129" y1="378" x2="129" y2="404" marker-end="url(#a2)"/>
+          <g class="n-agent"><rect x="24" y="406" width="210" height="44" rx="6"/><text class="t" x="129" y="425" text-anchor="middle">寫合併前的說明</text><text class="s" x="129" y="441" text-anchor="middle">六段，在時序圖上標出改的步驟</text></g>
+          <line class="e h" x1="236" y1="428" x2="490" y2="428" marker-end="url(#h2)"/>
+          <g class="n-human"><rect x="494" y="406" width="210" height="44" rx="6"/><text class="t" x="599" y="425" text-anchor="middle">看說明，同意</text><text class="s" x="599" y="441" text-anchor="middle">行為與業務邏輯對不對</text></g>
+          <path class="e h" d="M599,450 V500 H238" marker-end="url(#h2)"/>
+
+          <g class="n-ok"><rect x="24" y="478" width="210" height="44" rx="6"/><text class="t" x="129" y="497" text-anchor="middle">合併、關票</text><text class="s" x="129" y="513" text-anchor="middle">關視窗、刪分支，一個動作做完</text></g>
+          <line class="e" x1="129" y1="522" x2="129" y2="548" marker-end="url(#a2)"/>
+          <g class="n-agent"><rect x="24" y="550" width="210" height="44" rx="6"/><text class="t" x="129" y="569" text-anchor="middle">收尾</text><text class="s" x="129" y="585" text-anchor="middle">五件事，見下方</text></g>
+          <path class="e" d="M24,572 H5 V68 H22" marker-end="url(#a2)"/>
+          <text class="lbl" x="140" y="618">↺ 還有票</text>
+
+          <line class="e" x1="129" y1="594" x2="129" y2="652" marker-end="url(#a2)"/>
+          <g class="n-cmd"><rect x="24" y="654" width="210" height="40" rx="6"/><text class="c" x="129" y="679" text-anchor="middle">/wrap-up</text></g>
+          <g class="badge mine"><rect x="190" y="646" width="38" height="15" rx="4"/><text x="209" y="657">自製</text></g>
+          <text class="lbl" x="250" y="678">票都關了：進功能收尾</text>
+
+          <circle class="tok" r="5.5"><animateMotion dur="14s" repeatCount="indefinite" path="M129,68 V140 H364 V212 H129 V572"/></circle>
+        </svg>
+      </div>
+      <figcaption>橘色的線是你與流程之間的往來。收尾後還有票，就沿左邊的線回到最上面做下一張。審查由派工方開全新的 subagent 做，不佔視窗。實作的視窗從開工一直開到合併，審查要改的地方交回同一個 session。</figcaption>
+    </figure>
+    <div class="notes">
+      <div>
+        <h3>五條開工條件</h3>
+        <ol>
+          <li>描述裡沒有還沒回答的問題</li>
+          <li>擋住它的票都關了</li>
+          <li>碰到的外部系統，真資料都拿到了</li>
+          <li>Docs to update 填了</li>
+          <li>每條驗收條件都寫了怎麼驗</li>
+        </ol>
+      </div>
+      <div>
+        <h3>實作的六條規則</h3>
+        <ol>
+          <li>只讀票的描述與專案檔指到的文件開工</li>
+          <li>自己的分支 <code>ticket-票號</code>，commit 帶票號</li>
+          <li>寫明要用測試驗的條件，diff 裡要有那個測試</li>
+          <li>不清楚或有兩種做法，停下來問</li>
+          <li>跑檢查指令，過了才回報</li>
+          <li>回報貼在 MR，格式固定</li>
+        </ol>
+      </div>
+      <div>
+        <h3>七條都成立才能合併</h3>
+        <ol>
+          <li>MR 上有實作回報</li>
+          <li>檢查指令通過</li>
+          <li>票上提出的每個問題你都回答了</li>
+          <li>MR 上沒有未解決的審查留言</li>
+          <li>Docs to update 列的文件都改了</li>
+          <li>驗收條件全部打勾</li>
+          <li>你看過說明並同意</li>
+        </ol>
+      </div>
+      <div>
+        <h3>合併前的說明，六段</h3>
+        <ol>
+          <li>一句話：使用者現在可以做什麼</li>
+          <li>在時序圖上標出這張票改的步驟</li>
+          <li>它實作的業務規則，用白話講</li>
+          <li>你自己怎麼試，三步以內</li>
+          <li>審查找到什麼、怎麼處理的</li>
+          <li>最該看的一兩個地方</li>
+        </ol>
+      </div>
+      <div>
+        <h3>合併後的收尾，五件</h3>
+        <ul>
+          <li>沒做的事都要有票，一句話不算</li>
+          <li>在外部系統建立的東西列出來：刪了沒、誰負責</li>
+          <li>記憶裡這張票的進度刪掉</li>
+          <li>交接文件只寫現況</li>
+          <li>同一件「票沒告訴我的事」第二次出現，就問你要不要變成規則</li>
+        </ul>
+      </div>
+      <div>
+        <h3>派工方遇到這些就停下來告訴你</h3>
+        <ul>
+          <li>檢查指令沒過；票沒通過開工條件</li>
+          <li>回報說沒做完；等太久沒回報</li>
+          <li>工作目錄有沒 commit 的修改</li>
+          <li>有上一輪沒收的 worktree 或視窗</li>
+          <li>下一張是標明要人做的票</li>
+          <li>修正兩輪還有沒收完的</li>
+          <li>對照表裡沒有的狀況</li>
+        </ul>
+      </div>
+    </div>
+    <p>worktree 預設不開。只有你要求同時做多張票時才開，而且只給 agent 用、開的人合併後立刻收、每次開工前先列出現有的。</p>
+  </section>
+
+  <section id="review">
+    <h2><span class="no">細節③</span>審查迴圈</h2>
+    <p>每張票不分大小，合併前都完整審一輪；修正之後只驗證修正的部分。</p>
+    <figure>
+      <div class="canvas">
+        <svg viewBox="0 0 728 250" role="img" aria-label="審查迴圈：兩軸完整審查，派工方把發現對照票上的 Decisions 刪掉決定過的，貼到 MR 的那一行；實作的 session 逐項回應；之後只驗證修正；還有沒處理的就再修，最多兩輪；都處理了就是沒有未解決的留言；兩輪後還有就交給你決定。">
+          <defs>
+            <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+            <marker id="h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahh" d="M0,0 L10,5 L0,10 z"/></marker>
+          </defs>
+
+          <g class="n-cmd"><rect x="12" y="30" width="152" height="48" rx="6"/><text class="c" x="88" y="51" text-anchor="middle">code-review</text><text class="s" x="88" y="68" text-anchor="middle">兩軸，各一個 subagent</text></g>
+          <g class="badge ext"><rect x="114" y="22" width="44" height="15" rx="4"/><text x="136" y="33">plugin</text></g>
+          <line class="e" x1="166" y1="54" x2="194" y2="54" marker-end="url(#a3)"/>
+
+          <g class="n-warn"><rect x="196" y="30" width="152" height="48" rx="6"/><text class="t" x="272" y="51" text-anchor="middle">對照 Decisions</text><text class="s" x="272" y="68" text-anchor="middle">決定過的刪掉</text></g>
+          <line class="e" x1="350" y1="54" x2="378" y2="54" marker-end="url(#a3)"/>
+
+          <g class="n-agent"><rect x="380" y="30" width="152" height="48" rx="6"/><text class="t" x="456" y="51" text-anchor="middle">貼到 MR</text><text class="s" x="456" y="68" text-anchor="middle">貼在它講的那一行程式</text></g>
+          <line class="e" x1="534" y1="54" x2="562" y2="54" marker-end="url(#a3)"/>
+
+          <g class="n-agent"><rect x="564" y="30" width="152" height="48" rx="6"/><text class="t" x="640" y="51" text-anchor="middle">實作逐項回應</text><text class="s" x="640" y="68" text-anchor="middle">改了／不成立／問你</text></g>
+          <line class="e" x1="586" y1="78" x2="586" y2="148" marker-end="url(#a3)"/>
+          <line class="e" x1="674" y1="150" x2="674" y2="80" marker-end="url(#a3)"/>
+          <text class="lbl" x="668" y="110" text-anchor="end">還有沒處理的</text>
+          <text class="lbl" x="668" y="124" text-anchor="end">最多修正兩輪</text>
+
+          <g class="n-agent"><rect x="564" y="150" width="152" height="48" rx="6"/><text class="t" x="640" y="171" text-anchor="middle">只驗證修正</text><text class="s" x="640" y="188" text-anchor="middle">不重新完整審</text></g>
+          <line class="e" x1="562" y1="174" x2="504" y2="174" marker-end="url(#a3)"/>
+          <text class="lbl" x="533" y="166" text-anchor="middle">都處理了</text>
+
+          <g class="n-ok"><rect x="330" y="150" width="172" height="48" rx="6"/><text class="t" x="416" y="179" text-anchor="middle">沒有未解決的留言</text></g>
+
+          <g class="n-human"><rect x="76" y="150" width="200" height="48" rx="6"/><text class="t" x="176" y="171" text-anchor="middle">還沒收完的</text><text class="s" x="176" y="188" text-anchor="middle">交給你決定，一次一題</text></g>
+          <path class="e h" d="M640,198 V232 H176 V201" marker-end="url(#h3)"/>
+          <text class="lbl" x="408" y="226" text-anchor="middle">修正兩輪後還有</text>
+
+          <circle class="tok" r="5.5"><animateMotion dur="9s" repeatCount="indefinite" path="M88,54 H586 V174 H416"/></circle>
+        </svg>
+      </div>
+      <figcaption>兩軸是「有沒有照規範」與「有沒有照票做」，分開審、分開回報。每個發現要附上它違反的那一句；沒有成文規範的部分，審查不自己推測風格。</figcaption>
+    </figure>
+    <div class="notes">
+      <div>
+        <h3>為什麼要先對照 Decisions</h3>
+        <ul>
+          <li>審查的 agent 不知道哪些事已經決定過，會把決定過的事當成問題再提一次</li>
+          <li>對照後刪掉的，要在總結裡寫明刪了幾條、各是哪個決定</li>
+        </ul>
+      </div>
+      <div>
+        <h3>回應只有三種</h3>
+        <ul>
+          <li><strong>改了：</strong>附 commit</li>
+          <li><strong>不成立：</strong>附理由。這是正常的結果，審查會看錯</li>
+          <li><strong>需要你決定：</strong>照提問的格式貼在票上，然後停下來等</li>
+          <li>判斷題由實作的 session 先決定並寫理由，兩邊意見不一致才到你這裡</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="wrap">
+    <h2><span class="no">收尾</span>功能做完之後：loop 的最後一圈</h2>
+    <ul class="touch">
+      <li><b>1</b><span><strong>對帳。</strong>spec 底下每張子票都關了，或寫明移到哪裡。</span></li>
+      <li><b>2</b><span><strong>整個功能審一次。</strong>開「功能分支 → main」的 MR，對的是 spec 與系統地圖。看的是單張票看不出來的事：跨票的用詞與寫法不一致、spec 或地圖跟最後的程式對不上。</span></li>
+      <li><b>3</b><span><strong>發現開成票</strong>，回到 loop 照一般的票做。</span></li>
+      <li><b>4</b><span><strong>你：</strong>標明要人做的票，手動測試、部署。</span></li>
+      <li><b>5</b><span><strong>你同意後合回 main。</strong></span></li>
+      <li><b>6</b><span><strong>你：回顧。</strong>用現有的 <code>/retro</code>。<code>/wrap-up</code> 先把輸入整理成一張清單：每張票「沒告訴我的事」、你每個決定是「照建議／討論後照建議／選了別的」、每張票修正了幾輪、派工方停下來幾次與原因。清單上每一條都要有寫出來的結果，才算做完。</span></li>
+      <li><b>7</b><span><strong>套用與整理。</strong>照回顧的結果改；記憶縮成幾行；關掉 spec。</span></li>
+    </ul>
+    <p>回顧時會用那些數字問你兩個預設要不要改：遇到問題一律停下來等、每張票合併前都要你同意。</p>
+  </section>
+
+  <section id="state">
+    <h2><span class="no">進度</span>全部寫在 tracker 上</h2>
+    <p>檢驗方法：把派工的 session 關掉，開一個全新的，它只讀 tracker 就能接著做。</p>
+    <div class="tablewrap">
+      <table class="tab">
+        <thead><tr><th>寫在哪</th><th>用什麼表示</th><th>內容</th></tr></thead>
+        <tbody>
+          <tr><td>票的標籤</td><td>一張票同時只有一個</td><td>缺資訊、可以開工、實作中、審查中、等你決定、要人做</td></tr>
+          <tr><td>票的留言</td><td>第一行是固定的標記</td><td>跟要做什麼有關的：<code>[flow] ready-check</code>、<code>[flow] started</code>、<code>[flow] question</code>、<code>[flow] answer</code></td></tr>
+          <tr><td>MR 的留言</td><td>第一行是固定的標記</td><td>跟這份程式有關的：<code>[flow] report</code>、<code>[flow] review 1</code>、<code>[flow] fixes 1</code>、<code>[flow] verified</code>、<code>[flow] created</code>、<code>[flow] brief</code>、<code>[flow] approved</code></td></tr>
+          <tr><td>MR 上某一行程式的留言</td><td>可以標成已解決</td><td>審查的每一個發現</td></tr>
+          <tr><td>票的 Blocked by</td><td></td><td>票的順序</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>session 的名字是「專案名-票號」，開工時寫在票的 <code>[flow] started</code> 留言裡。要找誰做了哪張票，打開那張票就看得到。</p>
+  </section>
+
+  <section id="skills">
+    <h2><span class="no">skill</span>哪些是現有的，哪些是自製的</h2>
+    <div class="tablewrap">
+      <table class="tab">
+        <thead><tr><th>skill</th><th>來源</th><th>做什麼</th></tr></thead>
+        <tbody>
+          <tr><td><code>/setup-project</code></td><td><span class="pill mine">自製</span></td><td>每個專案一次：一個檢查指令、專案檔、標籤、系統地圖</td></tr>
+          <tr><td><code>/dispatch</code></td><td><span class="pill mine">自製</span></td><td>跑 loop：讀 tracker、開工、審查、說明、合併、收尾</td></tr>
+          <tr><td><code>implement</code></td><td><span class="pill mine">自製</span></td><td>實作一張票。由 <code>/dispatch</code> 開視窗時帶入，你不用自己打</td></tr>
+          <tr><td><code>/wrap-up</code></td><td><span class="pill mine">自製</span></td><td>功能收尾</td></tr>
+          <tr><td><code>/wayfinder</code> <code>/grill-with-docs</code></td><td><span class="pill ext">plugin</span></td><td>設計</td></tr>
+          <tr><td><code>/research</code> <code>/prototype</code></td><td><span class="pill ext">plugin</span></td><td>設計中途拿事實與真資料</td></tr>
+          <tr><td><code>/to-spec</code> <code>/to-tickets</code></td><td><span class="pill ext">plugin</span></td><td>spec 與拆票</td></tr>
+          <tr><td><code>code-review</code> <code>/retro</code> <code>pr</code></td><td><span class="pill ext">plugin</span></td><td>兩軸審查、回顧、MR 的描述</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>沒有用 plugin 的 <code>/implement-spec</code>：它是背景 subagent 同時跑、每張票開 worktree、全部做完才審一次，跟這裡定的相反。</p>
+  </section>
+
+  <footer>
+    每一條規則背後實際發生的事，記在 <code>docs/decisions.md</code>。沒有實際發生的事，就不加規則。這套流程還沒有實際跑過一個需求，第一次跑完後的回顧會是它第一次修正。
+  </footer>
+
+</div>
+<script>
+(function () {
+  var svgs = Array.prototype.slice.call(document.querySelectorAll('.canvas svg'));
+  var btn = document.getElementById('motion');
+  var paused = false;
+  function set(p) {
+    paused = p;
+    svgs.forEach(function (s) { try { p ? s.pauseAnimations() : s.unpauseAnimations(); } catch (e) {} });
+    btn.textContent = p ? '播放動畫' : '暫停動畫';
+    btn.setAttribute('aria-pressed', String(p));
+  }
+  try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) set(true); } catch (e) {}
+  btn.addEventListener('click', function () { set(!paused); });
+})();
+</script>
+</body>
+</html>

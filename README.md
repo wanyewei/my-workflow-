@@ -40,5 +40,6 @@ The only thing handed across is a ticket that can be finished by reading only th
 - `reference/`: what several skills share: ticket checklist, tracker labels and markers, report, review, question, brief, system map, project file template.
 - `scripts/`: open a session in its own window, wait for a marker, close the window.
 - `docs/decisions.md`: every rule with the concrete failure behind it. A rule with no failure behind it does not go in.
+- `docs/flow.zh-Hant.html`: the whole flow as diagrams, in Traditional Chinese. Open it in a browser.
 
 Nothing specific to one company or project goes in this repo: no hostnames, ticket numbers, account names or internal links.
