@@ -34,7 +34,7 @@ Everything that differs per project. When this file and the workflow disagree, t
 
 Read this section before talking a new request through, writing its spec, or slicing it into tickets.
 
-The flow is the existing one: `wayfinder` when the work is big, then `grill-with-docs`, `to-spec`, `to-tickets`. The spec is the ticket `to-spec` publishes. These lines add to those skills.
+The flow is the existing one: `wayfinder` when the work is big, then `grill-with-docs`, `to-spec`, `to-tickets`. During the interview, `research` answers a question of fact and `prototype` gets an external interface or an uncertain design working; their results come back into the interview before the question is settled. The spec is the ticket `to-spec` publishes. These lines add to those skills.
 
 **Size.** After the first rough round, report which of these hold:
 
@@ -53,7 +53,7 @@ With two or more, recommend charting the work as a map of decision tickets (`way
 | write to an external system | what it really accepts: which fields exist, which are required, what it refuses |
 | rely on a behaviour of an external system | the result of really doing it once |
 
-Use the `research` skill for facts and the `prototype` skill to get an external interface working first. Run read-only queries freely. Ask before a trial that writes, and list what it creates. Record with each decision the fact it rests on and the date it was checked. When the answer to a question depends on an external system, look it up before settling the question.
+Get it with `research` or `prototype`. Run read-only queries freely. Ask before a trial that writes, and list what it creates. Record with each decision the fact it rests on and the date it was checked. When the answer to a question depends on an external system, look it up before settling the question.
 
 **The diagram.** When the design is settled, draw the feature's sequence diagram into the system map and go through it with the person. Tickets come after the person agrees to it.
 

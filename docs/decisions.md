@@ -8,7 +8,7 @@ Two flows and one hand-over between them.
 
 | | Flow one: design to tickets | Flow two: the loop |
 | --- | --- | --- |
-| Holds | the existing flow, unchanged: map the work when it is big, the interview, the spec, the slices | dispatch, implement, review, fix, merge, tidy; one ticket per turn of the loop, and the wrap-up as the last turn |
+| Holds | the existing flow, unchanged: map the work when it is big, the interview with research and prototypes feeding it, the spec, the slices | dispatch, implement, review, fix, merge, tidy; one ticket per turn of the loop, and the wrap-up as the last turn |
 | Led by | the person, present throughout | the agent, following the table; the person comes in at fixed points |
 | Runs on | conversation | the state on the tracker |
 | Produces | tickets labelled ready | merged code |
@@ -24,7 +24,7 @@ Where the person comes into the loop:
 5. Something a session was not told shows up in a second ticket: decide whether it becomes a rule.
 6. The wrap-up: manual testing, deployment, approving the merge to the main branch, the retro.
 
-Flow one is an existing set of skills used as it is: `wayfinder` when the work is big, `grill-with-docs`, `to-spec`, `to-tickets`. This workflow adds no skill to it, only a few lines in the project file that those skills read: the size signals, real data first, the diagram walk-through, and the extra sections a ticket carries. Flow two is this workflow's own. It reuses that set's two-axis review, retro, research, prototype and merge request description, and does not use its dispatcher, which runs background subagents in worktrees and reviews once at the end.
+Flow one is an existing set of skills used as it is: `wayfinder` when the work is big, `grill-with-docs` with `research` and `prototype` feeding it, `to-spec`, `to-tickets`. This workflow adds no skill to it, only a few lines in the project file that those skills read: the size signals, real data first, the diagram walk-through, and the extra sections a ticket carries. Flow two is this workflow's own. It reuses that set's two-axis review, retro and merge request description, and does not use its dispatcher, which runs background subagents in worktrees and reviews once at the end.
 
 An earlier draft gave flow one a skill of its own and a requirements file beside the spec. Both repeated what the existing flow already does, and the person pointed it out.
 

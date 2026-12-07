@@ -23,7 +23,7 @@ The only thing handed across is a ticket that can be finished by reading only th
 
 ## Requires
 
-- [mattpocock/skills](https://github.com/mattpocock/skills). Design to tickets is its flow, used as it is: `wayfinder` when the work is big, `grill-with-docs`, `to-spec`, `to-tickets`. The loop also uses its `code-review`, `retro`, `research`, `prototype` and `pr`. Run its setup skill in the repo first.
+- [mattpocock/skills](https://github.com/mattpocock/skills). Design to tickets is its flow, used as it is: `wayfinder` when the work is big, `grill-with-docs` with `research` and `prototype` feeding it, `to-spec`, `to-tickets`. The loop also uses its `code-review`, `retro` and `pr`. Run its setup skill in the repo first.
 - An issue tracker with a command-line client (`gh` or `glab`).
 - macOS Terminal, for `scripts/launch.sh` and `scripts/close.sh`. `scripts/wait.sh` runs anywhere.
 
