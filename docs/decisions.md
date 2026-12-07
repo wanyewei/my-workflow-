@@ -1,0 +1,262 @@
+# Decisions
+
+Each decision made while designing this workflow, with the concrete failure that led to it. A rule with no failure behind it does not go in. This file is the working log; the skills and docs are written from it.
+
+## Stage 0: preparing a project
+
+### One check command, same name in every project
+
+Every project has one command that runs all of its checks, browser checks included. The workflow only ever says "run the check command".
+
+Why: a project had three separate check commands and no CI. After every ticket, whoever dispatched the work had to remember to run all three. Nothing stopped a ticket from closing when nobody remembered.
+
+### CI runs the check command on every merge request
+
+A red pipeline blocks the merge.
+
+Until a project has CI, the dispatching side runs the check command itself before accepting a ticket as done. That sentence is removed for the project once CI exists.
+
+### One project file for what differs per project
+
+It names the check command, where the coding standards and domain docs are, and what must not be touched. When it conflicts with this workflow, the project file wins.
+
+## Stage 1: design
+
+### Decide on day one whether the work is too big for one session
+
+After the first rough round of talking a request through, the agent checks four signals and reports which ones hold:
+
+1. It touches an external system whose behaviour has to be looked up.
+2. It is split into phases, or the estimate is over a week.
+3. Several documents written by other people have to be read before the talking can start.
+4. The first rough round leaves big questions nobody can answer yet.
+
+Two or more: the agent recommends charting the work as a map of decision tickets (`wayfinder`) before the detailed interview. The person decides and starts it.
+
+Why: a request that hit all four went through one session that stayed open for a week. Its decisions ended up in four places, later ones overturned earlier ones, and every wake-up of that session carried the whole conversation. Nobody raised the question on day one. Using the map on a small request costs a few extra tickets; skipping it on a big one cost this.
+
+The four signals come from a single case. Add to them when another request turns out bigger than it looked.
+
+### Real data before a decision that depends on an external system
+
+External means anything outside the repo whose behaviour the project does not decide: third-party services, other teams' APIs, data that already exists in a database, and content people wrote by hand. The last one is the easiest to miss, because it looks like the project's own data.
+
+| The feature will | Get first |
+| --- | --- |
+| read from an external system | actual samples of the data, not what a document says it looks like |
+| write to an external system | what that system really accepts: which fields exist, which are required, what it refuses |
+| rely on a behaviour of an external system | the result of really doing it once |
+
+How:
+
+- Throwaway scripts, read-only first. They do not go into the product. The agent may run read-only queries on its own.
+- A trial that writes to an external system is asked for first, and whatever it creates is listed so it can be cleaned up.
+- The decision records the fact it rests on and the date it was checked.
+
+Two gates:
+
+1. During the interview: when the answer to a question depends on an external system, stop and look it up before settling that question.
+2. Before the spec is written: the agent lists every read, write and relied-on behaviour of every external system the request touches, each marked "real data in hand" or "not yet". Any "not yet" blocks the spec.
+
+Why: a way of finding tickets was decided on, and only afterwards was it found that the tracker's create and edit screens had no such field; the decision was thrown away. The rule that replaced it changed twice, the second time after looking at the real tickets. After the implementation, most of the hand-written tickets turned out not to follow the template, and the reading rules were extended three times through fix tickets.
+
+### One home for each kind of content
+
+| Content | Home | Elsewhere |
+| --- | --- | --- |
+| Requirements: what the feature does, screens, fields, rules | a Markdown file in the repo, changed in the same merge request as the code | a copy is published for people outside the repo only when they need to read it, generated from the repo file, marked with its date and "the original is in the repo" |
+| Why a decision was made | the repo's decision records and glossary | not repeated |
+| How one ticket is carried out, what a review changed | the ticket and its comments | not repeated |
+| The person's own notes | wherever they keep them | agents do not depend on them |
+| The agent's project memory | links to the homes above, and facts found nowhere else | cut down to a few lines when the feature is done |
+
+When the people who sign off on requirements comment or edit in a shared document system, the requirements for that request live there instead, and every ticket lists that document as one to update.
+
+Why: one request had its requirements in a shared online document, its decisions in tickets, in personal notes and in the agent's memory. A decision that changed three times had to be changed in every place each time. One ticket changed behaviour and the requirements document was not updated; a review found it later, and eight places had to be corrected. The memory copy grew to 33 entries, several of them "replaces entry N". The document tool could only replace the whole document, so every small edit resent all of it.
+
+## Stage 2: tickets
+
+### A ticket can be finished by reading only that ticket
+
+An agent that took no part in the discussion reads the ticket's description and knows, without asking anyone or reading the comments: what to build, what not to build, what is already decided, how "done" is checked, and which documents to change.
+
+Checklist for the description:
+
+| Section | Holds |
+| --- | --- |
+| Parent | the ticket above it |
+| What to build | the behaviour |
+| Decisions | what is settled for this ticket and why; a review does not raise these again. Requirement-level decisions are linked, not copied |
+| Acceptance criteria | each one says how it is checked: unit test, browser check, or a person doing it |
+| Docs to update | every document that changes with this ticket, the requirements file included; "none" is written out |
+| Not in this ticket | what is left out, each item with the ticket that covers it or "will not be done" |
+| Blocked by | tickets that must close first |
+
+The description is always the current version. When a decision changes, the description is rewritten and a comment says what changed and why. Comments are the history: changes, questions and answers, the implementation report, review results.
+
+A change the ticket makes to the requirements is written back to the requirements file. Nobody reads a closed ticket to find out what the feature does.
+
+Ready to start, all five:
+
+1. No unanswered question in the description.
+2. Every blocking ticket is closed.
+3. Real data is in hand for every external system the ticket touches.
+4. Docs to update is filled in.
+5. Every acceptance criterion says how it is checked.
+
+The agent that writes the ticket checks these and comments the result. A ticket that fails one is labelled as needing information, with the missing item named.
+
+Why: a ticket listed two documents to update and left out the requirements document, which then went stale. A ticket's first comment held a decision that its second comment withdrew; a reader had to read everything to learn which one counted. A criterion about what gets written to an external system was checked with a unit test only, because the ticket did not say how to check it. A part left out of a ticket stayed as a sentence in a comment with no ticket of its own. A review raised points that had already been decided, because the decisions were in comments it had no reason to treat as settled.
+
+## Stage 3: one ticket
+
+### One ticket is one branch, one merge request and one session
+
+A feature has a feature branch. Each ticket's branch is cut from the feature branch and merged back into it through its own merge request, whose title carries the ticket number. The next ticket is cut from the feature branch after that merge. The feature branch goes to the main branch at the end of the range.
+
+Each ticket gets a fresh session in its own window, so the person can watch it and talk to it. One ticket at a time by default. A small fix ticket whose decisions are all on the ticket may instead run as a subagent inside one worker window, one at a time.
+
+One conversation does not carry several tickets: each turn resends the whole conversation, the earlier ticket colours the later one, and a long conversation gets summarised and loses detail.
+
+Why: every ticket of a feature was committed straight onto one branch with no merge request and no ticket number in the commits. A later review had to be told by hand which commits belonged to which ticket, its findings were posted on the parent ticket, and there was nowhere for a failed check to block anything.
+
+### A ticket closes when its merge request merges
+
+All six hold before the merge:
+
+1. The implementation report is posted.
+2. The check command passes.
+3. Every decision the implementer made on its own, listed in the report, has an answer from the person.
+4. The review is finished and every finding has an outcome: fixed, not valid, or moved to another ticket.
+5. Every document under Docs to update is changed in the diff.
+6. Every acceptance criterion is ticked; those that need a person were done by the person.
+
+The dispatching side merges, then closes the ticket, closes the session's window and deletes the branch, as one action. The implementing session does not close its own ticket. Its window stays open from start to merge, so review fixes go back to the session that already read the code.
+
+Why: tickets were closed once the report was posted and the checks passed. Decisions the implementers had made on their own were never answered, the review ran afterwards over the whole range, and a document was left stale; six fix tickets followed. Finished windows were never closed and piled up.
+
+### Progress lives on the tracker
+
+Test: close the dispatching session, open a fresh one, and it carries on from the tracker alone.
+
+- A label gives the ticket's current state, one at a time: ready, being implemented, in review, waiting for the person.
+- A comment records an event. Its first line is a fixed marker that agents and scripts match on; the text for people follows.
+- The order of tickets is in each ticket's Blocked by, not in memory or in a conversation.
+
+Where comments go:
+
+| On the merge request | On the ticket |
+| --- | --- |
+| implementation report, review, fixes, verification: everything about this code | a decision that changed, questions and answers: everything about what to build |
+
+A review finding is a comment on the line it is about, so it can be marked resolved; "every finding has an outcome" is then "no unresolved comment left". Each round also gets one summary comment with the marker.
+
+Checkboxes in the ticket's description are ticked one at a time as each is verified in the way the criterion states. One that needs a person is ticked only after the person has done it. Before merging, the dispatching side reads the description again; an unticked box blocks the merge.
+
+Why: what was done and what came next sat in the dispatching session's conversation and in the agent's memory, with one fixed-format comment on the tracker. A later review had to ask the person for session names and question those sessions to piece the state together. Its findings were posted as one comment on the parent ticket, and the outcome of each finding was then tracked by hand through five more comments. A ticket had all its boxes ticked while one criterion had been checked in a weaker way than it read.
+
+### Six rules for the implementing session
+
+The implementing session reads code, writes code, runs tests and debugs, so it carries the most. It gets only the rules a review cannot repair afterwards. Naming, style and structure belong to the review and to automated checks.
+
+1. Start from the ticket's description and the documents the project file points to. A ticket that cannot be understood that way is reported, not worked around.
+2. Cut a branch from the feature branch; every commit subject carries the ticket number.
+3. A criterion marked "unit test" or "browser check" has that test in the diff.
+4. When the ticket is unclear or two approaches both fit, stop and ask.
+5. Run the check command; report only when it passes.
+6. Post the report on the merge request in the fixed format, marker on the first line.
+
+The ticket names the model; the person may change it.
+
+Not included: writing tests first, and given/when/then wording or tooling. No failure so far came from their absence. Criteria are already written as behaviour a user can see, each says how it is checked, and rule 3 makes the test exist. Candidate if a review ever cannot match criteria to tests: test titles repeat the criterion's sentence.
+
+Why: commits carried no ticket number. A user-facing flow had no browser check and a review found that two rounds later. Some sessions chose between two readings of a ticket on their own and wrote the choice in the report.
+
+### Every ticket is reviewed once in full, then only its fixes are verified
+
+1. Every ticket, whatever its size, gets one full review before the merge, on two separate axes: does it follow the documented standards, does it do what the ticket says. Two fresh subagents get the diff, the ticket's description and the standards files.
+2. Each finding quotes the sentence it breaks. Before posting, the dispatching side checks every finding against the ticket's Decisions and drops what is already decided.
+3. The implementing session answers each finding: fixed, not valid with a reason, or needs the person. "Not valid" is a normal outcome.
+4. Judgement calls are settled by the implementing session, with its reason written down. They reach the person only when the two sides disagree.
+5. After fixes, only the fixes are verified: is each finding dealt with, did the fix break something else. No second full review. Two rounds of fixes at most; what is left goes to the person.
+6. Where the project has no written standard, the review does not infer one.
+
+Why: tickets were closed first and reviewed in bulk at the end, twice; the findings became eight fix tickets. The second bulk review covered the first round's small fix tickets and still found a missing console line, a missing browser check and duplicated code, so small tickets are reviewed too. Four findings were posted and then withdrawn because they had been decided earlier; one judgement call was wrong and one finding was overstated. Five judgement calls were put to the person one by one, and each answer was "as you recommend".
+
+### A question for the person stops the work until it is answered
+
+Three things send a question to the person: the implementing session finds the ticket unclear, the implementing session and the review disagree, or two rounds of fixes did not settle it.
+
+- The question is one comment on the ticket, marker on the first line, and the ticket's label changes to waiting for the person. Each question can be read on its own: what is asked with a line or two of background, the options and what each leads to, the asker's recommendation and why.
+- The session that asked stops and waits. It does not go ahead on its own recommendation.
+- The dispatching side brings the questions to the person one at a time. The person may also answer in the implementing session's window; whoever receives the answer records it.
+- The answer is recorded as a comment on the ticket with its marker, saying what was chosen and why, and one of: taken as recommended, taken after discussion, chose otherwise. The description's Decisions is brought up to date. The requirements file changes only if the feature's behaviour changed.
+- When recording, the other open tickets are checked; one the decision touches has its description changed too.
+
+Revisit "stop and wait" at a range wrap-up once the counts exist. Going ahead on reversible choices and confirming before the merge is the alternative; it fits only if "taken as recommended" with no discussion is the usual answer.
+
+Why: reports listed decisions the implementers had made on their own, and the tickets closed with nobody answering them. The reasons stayed in those sessions' conversations and had to be asked for later. Answers were spread over several comments and the agent's memory. Two tickets ended up with decisions that contradicted each other. The person chose to wait rather than confirm afterwards: their "as you recommend" comes after reading the explanation or talking it through, and is not a sign that the question did not need them.
+
+### Dispatching is its own session and follows a table
+
+The dispatching session is separate from the session that talked the requirements through. It does not design and does not write code: it reads the tracker, works out the next step, opens the window, waits, checks, merges. It can be closed and reopened at any time.
+
+| State on the tracker | Next step |
+| --- | --- |
+| a ticket is ready, none in progress | open the implementing session |
+| report posted, not reviewed | run the check command, start the review |
+| findings not answered | hand back to the implementing session |
+| every finding answered | verify the fixes |
+| all six merge conditions hold | merge, close the ticket, close the window, delete the branch |
+| label is waiting for the person | stop and ask, one question at a time |
+
+The agent reads the table and decides. A program that computes the step is written only after the agent gets a step wrong.
+
+A session's name is the project name plus the ticket number, with a counter added when the same ticket is started again. It is written in a comment on the ticket when work starts, so a session is found from its ticket, not by searching names.
+
+Stop and tell the person: the check command fails; the report says not finished; uncommitted changes in the working folder; no report after the waiting limit; a worktree or window left from before; the next ticket is marked for a person; anything the table does not cover.
+
+The scripts that open a window and wait for a report are part of this workflow, not rewritten per project.
+
+Why: the session that discussed the requirements also dispatched every ticket and stayed open for a week; each wake-up carried the whole week. The order of tickets, the model for each and the stop conditions were in the agent's memory. The launch and wait scripts sat in an untracked scratch folder. A later session could not find the session that had done a ticket, because names followed no rule and were written nowhere.
+
+### After the merge: four things to tidy, and what the session learned is kept
+
+The dispatching side, after closing the ticket:
+
+1. Everything left undone has a ticket. Each item under Not in this ticket, and each "to be handled later" in the report, either has a ticket or is written as "will not be done". A sentence in a comment does not count.
+2. Whatever the ticket created in an external system (test records, test accounts) is listed in a comment on the merge request: removed or not, and who removes what is left.
+3. Progress about this ticket is deleted from the agent's memory.
+4. A handover document states the present situation only. History is in version control and on the tickets.
+
+The implementation report has a fixed section, with its own marker: what the ticket and the documents did not tell me, that I had to look up or ask. The window closes at the merge, so this is the only moment that session's knowledge can be kept.
+
+Standards and rules are not changed per ticket. The entries are dealt with at the range wrap-up, with the person. One exception: at each merge the dispatching side collects the entries of this feature's merged tickets by their marker; when the same thing appears in a second ticket, it is raised with the person then.
+
+Why per range and not per ticket: an approach changed three times within one feature, and only the end showed which version was the rule. An agent memory that was added to after every step reached 33 entries with nothing removed. A rule changes what every later session does, so the person approves it, and one sitting over many tickets is easier to judge than a prompt after each. The cost is that later tickets of the same feature do not benefit; the exception covers what repeats.
+
+Why: a part left out of a ticket stayed as one sentence in a comment. Test records made in an external system were only listed after the person asked. A later review had to question closed sessions for what they knew.
+
+## Stage 4: wrapping up the range
+
+In order:
+
+1. Reconcile: every child ticket listed on the parent is closed, or says where it moved.
+2. Open the merge request from the feature branch to the main branch and review the whole feature once, by the same rules as a ticket's review. The spec axis is checked against the requirements file, not against single tickets.
+3. Findings become tickets and go through stage 3.
+4. The person does the tickets marked for a person: manual testing, deployment.
+5. Merge to the main branch, by the dispatching side once the person agrees.
+6. Retro, with the person. Inputs, all collected by marker: the "what I was not told" entries, the counts of how decisions were answered, the number of fix rounds per ticket, each time the dispatching side stopped and why. Every entry ends with one written outcome: an automated check, a change to a standard or to this workflow (with the failure behind it, approved by the person), a change to the ticket checklist or the project file, or nothing with the reason. The retro is finished when no entry lacks an outcome.
+7. Apply the outcomes; cut the agent's memory for this feature down to a few lines; publish a copy of the requirements if others need to read it.
+
+Limit of the retro's input: a session does not write down what it never noticed. Those are found by the review and by the person's testing.
+
+Why: every ticket was closed while deployment, manual testing, the parent ticket and the merge to the main branch were still open, and the retro happened only because the person asked. Two terms for the same thing were each fine inside their own ticket; only together did they disagree, and one ticket then changed eleven places. The retro was pieced together from conversation logs by two sessions and still left out a step the person had to point out.
+
+### Worktrees only for tickets running at the same time
+
+1. Worktrees are for agents. The person stays in the main folder: reading code, running the dev server and manual testing all happen there, on the feature branch after the merge.
+2. Whoever opens a worktree removes it, right after its merge request merges.
+3. Before dispatching, list the existing worktrees and deal with any left over.
+
+Why: worktrees were left open and kept their branches locked, so the main folder could not switch to them. The person edited files in one folder while the server ran from another.

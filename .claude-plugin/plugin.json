@@ -1,0 +1,5 @@
+{
+  "name": "dev-workflow",
+  "version": "0.0.1",
+  "description": "A ticket-driven development workflow for coding agents: tickets and marker comments on the issue tracker, roles for implementing, reviewing, fixing and verifying, and the points where a person decides."
+}
