@@ -26,7 +26,7 @@ A change the ticket makes to a flow or a business rule is written to the system 
 
 ## Ready
 
-All five hold before the label becomes `ready-for-agent`:
+All five hold before a ticket is **ready**:
 
 1. The description holds no unanswered question.
 2. Every ticket under Blocked by is closed.
@@ -34,7 +34,7 @@ All five hold before the label becomes `ready-for-agent`:
 4. Docs to update is filled in.
 5. Every acceptance criterion says how it is checked.
 
-The dispatching side checks these before it starts a ticket, and posts the result as a `[flow] ready-check` comment, one line per condition. A ticket that fails one is labelled `needs-info`, and the comment names what is missing.
+The dispatching side checks these before it starts a ticket, and posts the result as a `[flow] ready-check` comment, one line per condition. For a ticket that fails one, the comment names what is missing.
 
 ## Checkboxes
 

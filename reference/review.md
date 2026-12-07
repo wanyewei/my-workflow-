@@ -26,6 +26,6 @@ Verify the fixes only: is each finding dealt with as its answer says, did a fix 
 
 Post `[flow] verified` with each finding's outcome, and resolve the line comments that are settled.
 
-Two rounds of fixes at most. Whatever is still open after the second goes to the person as questions.
+Two rounds of fixes at most. Whatever is still open after the second goes to the person as questions. A round that carries the person's points on a brief (`brief.md`) does not count towards the two.
 
 Done when the merge request has no unresolved comment.

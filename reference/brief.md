@@ -11,4 +11,6 @@ Before every merge the person reads a **brief** and approves. One comment on the
 
 The person's approval says two things: the behaviour is what they wanted, and the business rule was understood. Whether the code is right is the job of the review and the check command.
 
-Show the brief to the person in the conversation as well as posting it; then wait. When they approve, post `[flow] approved` with the date. When they do not, record what they said as a `[flow] answer` on the ticket and hand the work back to the implementing session.
+Show the brief to the person in the conversation as well as posting it; then wait. When they approve, post `[flow] approved` with the date.
+
+When they do not, their points become a round of the review (`review.md`): post each as a comment on the merge request, on the line it is about when it has one, and post the summary as `[flow] review <n>`, saying it carries the person's points. The work then goes back to the implementing session as any round does, and a new brief is written once the fixes are verified. When a point changes a decision, rewrite the ticket's description as well (`ticket.md`).

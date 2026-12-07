@@ -282,6 +282,19 @@ The scripts that open a window and wait for a report are part of this workflow, 
 
 Why: the session that discussed the requirements also dispatched every ticket and stayed open for a week; each wake-up carried the whole week. The order of tickets, the model for each and the stop conditions were in the agent's memory. The launch and wait scripts sat in an untracked scratch folder. A later session could not find the session that had done a ticket, because names followed no rule and were written nowhere.
 
+### Which label follows which is written in one place
+
+`reference/tracker-state.md` holds a transitions table: the label a ticket has, the event, who causes it, the label that follows. Skills and the other reference files say "post this marker" or "move the label" and do not name the next label. `docs/table-scenarios.md` lists tracker snapshots with the row the dispatch table must reach from each; it is read against the table whenever the table changes.
+
+Four changes came with it:
+
+1. A posted report with no review leads to the review whatever the label is. The dispatching side still moves the label when the review begins.
+2. The merge row matches on `[flow] approved` alone and comes first. The label is not moved after approval.
+3. After an answer the label is worked out, not remembered: in review when the report is posted, implementing otherwise.
+4. A brief the person does not approve becomes a round of the review carrying their points. That round does not count towards the two rounds of fixes, which exist to end a disagreement between the review and the implementing session.
+
+Why: found on 2026-12-07 by tracing the table by hand, not by a failed run. Who sets which label was spread over six places, and three steps could not be reached by a fresh dispatching session: the review row required a label that only the review's first step set; the merge row required a label the brief had already replaced; and the label to restore after a question was recorded nowhere. A brief that was not approved had no row at all. Each breaks the test "close the dispatching session, open a fresh one, and it carries on from the tracker alone". Confirm or correct these on the first real run.
+
 ### After the merge: four things to tidy, and what the session learned is kept
 
 The dispatching side, after closing the ticket:

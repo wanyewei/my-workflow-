@@ -8,7 +8,7 @@ Three things send a question to the person: the implementing session finds the t
    - what is asked, with a line or two of background;
    - the options, and what each one leads to;
    - the asker's recommendation, and why.
-2. Set the ticket's label to `flow:waiting-for-person`.
+2. Move the ticket's label (`tracker-state.md`, Transitions).
 3. **Stop.** The session that asked waits for the answer; work on that ticket resumes once the `[flow] answer` comment exists.
 
 ## Putting it to the person
@@ -24,6 +24,6 @@ The dispatching side brings open questions to the person one at a time, in the p
 2. Bring the description's Decisions up to date.
 3. When a flow or a business rule changed, add the system map to the ticket's Docs to update.
 4. Read the descriptions of the other open tickets of this feature. Rewrite any the decision touches, each with its own `[flow] answer` comment.
-5. Restore the label the ticket had before the question.
+5. Move the ticket's label (`tracker-state.md`, Transitions), once no question on it is left open.
 
 Done when all five are done; an answer that lives only in a conversation is lost when that session closes.

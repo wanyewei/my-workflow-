@@ -9,7 +9,7 @@ argument-hint: "The feature's parent ticket"
 
 You are the dispatching side. You read the tracker, work out the next step, and carry it out. You write no product code and settle no design question: the first belongs to the implementing session, the second to the person.
 
-Everything you know about progress comes from the tracker (`../../reference/tracker-state.md`). Write every event back there as it happens, so that a fresh session could replace you at any moment.
+Everything you know about progress comes from the tracker (`../../reference/tracker-state.md`). Write every event back there as it happens, so that a fresh session could replace you at any moment. An event moves the ticket's label as its Transitions table says; post the event and move the label in the same step.
 
 Paths below are relative to this skill's base directory. The project file is the repo's `docs/agents/workflow.md`; tracker operations are in `docs/agents/issue-tracker.md`.
 
@@ -25,13 +25,14 @@ Find the first row that matches, do its step, then read the tracker again.
 
 | State on the tracker | Step |
 | --- | --- |
-| a ticket is `flow:waiting-for-person` | put its question, or its brief, to the person |
-| a ticket is `flow:in-review`, conditions 1 to 6 hold, no brief yet | **Brief** |
-| a ticket is `flow:in-review`, the brief is approved | **Merge** |
-| a ticket is `flow:in-review`, findings answered, not verified | verify (`../../reference/review.md`) |
-| a ticket is `flow:in-review`, findings posted, not answered | send them to the implementing session, wait for `[flow] fixes` |
-| a ticket is `flow:in-review`, report posted, no review | **Review** |
-| a ticket is `flow:implementing` | wait for `[flow] report` |
+| a merge request has `[flow] approved` and is not merged | **Merge** |
+| a ticket is `flow:waiting-for-person`, a question is open | put the question to the person and record the answer (`../../reference/question.md`) |
+| a ticket is `flow:waiting-for-person`, no question is open | show its brief to the person; approved or not, do as `../../reference/brief.md` says |
+| a ticket is `flow:in-review`, conditions 1 to 6 hold, no current brief | **Brief** |
+| a ticket is `flow:in-review`, the latest round's findings answered, not verified | verify (`../../reference/review.md`) |
+| a ticket is `flow:in-review`, the latest round's findings posted, not answered | send them to the implementing session, wait for `[flow] fixes` |
+| `[flow] report` is posted, no `[flow] review` yet | **Review** |
+| a ticket is `flow:implementing`, no `[flow] report` | wait for `[flow] report` |
 | none in progress, a ticket is `ready-for-agent` with every blocker closed | **Start** |
 | none in progress, the next ticket is `ready-for-human` | **stop**: it is the person's |
 | every ticket of the feature is closed | tell the person the feature is ready for `wrap-up` |
@@ -41,9 +42,9 @@ One ticket is in progress at a time.
 
 ## Start
 
-1. Run the ready check in `../../reference/ticket.md` on the ticket and post `[flow] ready-check`. A ticket that fails is labelled `needs-info` with the missing item named, and is a **stop**.
+1. Run the ready check in `../../reference/ticket.md` on the ticket and post `[flow] ready-check`. A ticket that fails has the missing item named in that comment, and is a **stop**.
 2. Update the working folder to the feature branch's tip.
-3. Post `[flow] started` on the ticket with the session name, the branch and the model; set the label to `flow:implementing`.
+3. Post `[flow] started` on the ticket with the session name, the branch and the model.
 4. Open the implementing session in its own window: `../../scripts/launch.sh <repo> <ticket> <model> <session name> "<allowed tools from the project file>"`.
 5. Wait: run `../../scripts/wait.sh` in the background with the project's waiting limit, the session name, and the tracker command that prints the merge request's comments for `ticket-<number>`.
 
@@ -51,7 +52,7 @@ A small fix ticket, whose every decision is on the ticket, may instead run as a 
 
 ## Review
 
-1. Set the label to `flow:in-review`.
+1. The review begins: move the label.
 2. Run the check command yourself, unless the project file says CI does and the pipeline is green.
 3. Run the review as `../../reference/review.md` describes, through to "no unresolved comment". Send findings to the implementing session by its name.
 
@@ -67,13 +68,13 @@ The seven merge conditions:
 6. Every acceptance criterion is ticked. Read the description again now; tell the person which `(person)` boxes are waiting for them.
 7. The person has approved the brief.
 
-When 1 to 6 hold, write the brief (`../../reference/brief.md`), post it, set the label to `flow:waiting-for-person`, show it to the person, and wait.
+When 1 to 6 hold, write the brief (`../../reference/brief.md`), post it, show it to the person, and wait. Their answer is handled as the brief's file says: `[flow] approved`, or their points as a new round of the review.
 
 ## Merge
 
-Once the person approves, as one action:
+Once `[flow] approved` is posted, as one action:
 
-1. Post `[flow] approved`; merge into the feature branch.
+1. Merge into the feature branch.
 2. Close the ticket. Closing is explicit: a merge into a branch other than the main one may leave the ticket open.
 3. Tell the implementing session it is merged; close its window (`../../scripts/close.sh <session name>`).
 4. Delete the ticket branch, and the worktree if one was opened.
