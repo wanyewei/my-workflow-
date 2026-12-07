@@ -2,6 +2,30 @@
 
 Each decision made while designing this workflow, with the concrete failure that led to it. A rule with no failure behind it does not go in. This file is the working log; the skills and docs are written from it.
 
+## Shape
+
+Two flows and one hand-over between them.
+
+| | Flow one: design to tickets | Flow two: the loop |
+| --- | --- | --- |
+| Holds | the size check, the interview, real data, the requirements file, the tickets | dispatch, implement, review, fix, merge, tidy; one ticket per turn of the loop, and the wrap-up as the last turn |
+| Led by | the person, present throughout | the agent, following the table; the person comes in at fixed points |
+| Runs on | conversation | the state on the tracker |
+| Produces | tickets labelled ready | merged code |
+
+The only thing handed from flow one to flow two is a ticket labelled ready. Preparing a project is done once per project and belongs to neither flow.
+
+Where the person comes into the loop:
+
+1. A ticket is waiting for the person: answer the question.
+2. A criterion needs a person: do it, then tick it.
+3. Before every merge: read the brief, approve.
+4. The dispatching side stopped: decide what to do.
+5. Something a session was not told shows up in a second ticket: decide whether it becomes a rule.
+6. The wrap-up: manual testing, deployment, approving the merge to the main branch, the retro.
+
+This workflow sits on top of an existing set of skills for the interview, slicing tickets, the two-axis review and the retro, and adds what the failures below call for. It does not use that set's own dispatcher, which runs background subagents in worktrees and reviews once at the end.
+
 ## Stage 0: preparing a project
 
 ### One check command, same name in every project
@@ -19,6 +43,14 @@ Until a project has CI, the dispatching side runs the check command itself befor
 ### One project file for what differs per project
 
 It names the check command, where the coding standards and domain docs are, and what must not be touched. When it conflicts with this workflow, the project file wins.
+
+### A system map in the repo
+
+One component diagram (the browser, the server, each external system, and what each is responsible for), one sequence diagram per main feature, and the business rules as links into the requirements file. Diagrams are text, so they are versioned with the code and rendered by the tracker.
+
+It is made once when the project is prepared. When a ticket changes a flow, the map is under that ticket's Docs to update, and the review checks it.
+
+Why: the person had taken the project over and did not write the code. Asked to judge a finished ticket, they had no picture of the whole system to hold the change against. A map that is not kept up is worse than none, so it is tied to the tickets and the review.
 
 ## Stage 1: design
 
@@ -60,6 +92,12 @@ Two gates:
 
 Why: a way of finding tickets was decided on, and only afterwards was it found that the tracker's create and edit screens had no such field; the decision was thrown away. The rule that replaced it changed twice, the second time after looking at the real tickets. After the implementation, most of the hand-written tickets turned out not to follow the template, and the reading rules were extended three times through fix tickets.
 
+### Walk the diagrams through before tickets are written
+
+When the design is settled, the agent draws the feature's sequence diagram, adds it to the system map, and goes through it with the person. Tickets are written after the person agrees to it.
+
+Why: the first time the person saw how a ticket worked was after it was built. Understanding is cheapest to build while the person is the one making the decisions; the brief before a merge then asks "did it do what we agreed", which the person can answer at once.
+
 ### One home for each kind of content
 
 | Content | Home | Elsewhere |
@@ -88,6 +126,7 @@ Checklist for the description:
 | What to build | the behaviour |
 | Decisions | what is settled for this ticket and why; a review does not raise these again. Requirement-level decisions are linked, not copied |
 | Acceptance criteria | each one says how it is checked: unit test, browser check, or a person doing it |
+| Where on the map | which step of which diagram in the system map this ticket changes, or "no flow changes" |
 | Docs to update | every document that changes with this ticket, the requirements file included; "none" is written out |
 | Not in this ticket | what is left out, each item with the ticket that covers it or "will not be done" |
 | Blocked by | tickets that must close first |
@@ -122,7 +161,7 @@ Why: every ticket of a feature was committed straight onto one branch with no me
 
 ### A ticket closes when its merge request merges
 
-All six hold before the merge:
+All seven hold before the merge:
 
 1. The implementation report is posted.
 2. The check command passes.
@@ -131,9 +170,28 @@ All six hold before the merge:
 5. Every document under Docs to update is changed in the diff.
 6. Every acceptance criterion is ticked; those that need a person were done by the person.
 
+7. The person has read the brief and approved.
+
 The dispatching side merges, then closes the ticket, closes the session's window and deletes the branch, as one action. The implementing session does not close its own ticket. Its window stays open from start to merge, so review fixes go back to the session that already read the code.
 
 Why: tickets were closed once the report was posted and the checks passed. Decisions the implementers had made on their own were never answered, the review ran afterwards over the whole range, and a document was left stale; six fix tickets followed. Finished windows were never closed and piled up.
+
+### A brief before every merge
+
+A comment on the merge request, marker on the first line, in six parts:
+
+1. One sentence: what a user can now do, or which behaviour changed.
+2. Where it sits on the map: the feature's sequence diagram with the changed steps marked; before and after when the flow changed, "no flow changes" when it did not.
+3. The business rule it carries out, in plain words, linked to its place in the requirements file. Concepts outside the person's field are tied to ones inside it.
+4. How to try it, in three steps or fewer. With one ticket at a time the work is in the main folder, so the person can try it before the merge.
+5. What the review found and what became of each finding.
+6. The one or two places most likely to be wrong or hardest to undo.
+
+The person's approval says the behaviour is what they wanted and the business rule was understood. Whether the code is right is the job of the review and the checks.
+
+Revisit at a wrap-up: once the loop has run without surprises, merging when conditions 1 to 6 hold is the alternative.
+
+Why: after two tickets were finished, the person had to ask whether anything was still wrong; they had nothing in hand to judge it with. The workflow itself is new, and a merge that passes through the person each time is where its mistakes will show.
 
 ### Progress lives on the tracker
 
@@ -207,7 +265,8 @@ The dispatching session is separate from the session that talked the requirement
 | report posted, not reviewed | run the check command, start the review |
 | findings not answered | hand back to the implementing session |
 | every finding answered | verify the fixes |
-| all six merge conditions hold | merge, close the ticket, close the window, delete the branch |
+| conditions 1 to 6 hold | post the brief, wait for the person |
+| the person approved | merge, close the ticket, close the window, delete the branch |
 | label is waiting for the person | stop and ask, one question at a time |
 
 The agent reads the table and decides. A program that computes the step is written only after the agent gets a step wrong.
