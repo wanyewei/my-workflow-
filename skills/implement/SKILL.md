@@ -23,7 +23,7 @@ Stay inside the ticket: what is under Not in this ticket and what the project fi
 ## Steps
 
 1. Read the ticket's description, then the project file and the documents it points to that bear on this ticket.
-2. Create the branch. Build the ticket.
+2. Create `ticket-<number>` from the branch this folder is on when you start: the dispatching side has put it on the feature branch's tip. Build the ticket.
 3. Change every document under Docs to update, the system map included, in this branch.
 4. Tick each acceptance criterion in the description as you check it in the way it states. Leave `(person)` boxes for the person.
 5. Run the check command until it passes.

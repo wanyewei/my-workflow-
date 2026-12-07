@@ -15,9 +15,9 @@ Paths below are relative to this skill's base directory. The project file is the
 
 1. **Reconcile.** Every child ticket listed on the parent is closed, or says where it moved. Done when you can show the person the list with a state beside each.
 
-2. **Review the whole feature.** Open the merge request from the feature branch to the main branch. Run one full review as `../../reference/review.md` describes, with the main branch as the fixed point, and the spec ticket together with the system map as the spec. This review looks for what no single ticket could show: terms and patterns that disagree across tickets, and a spec or a system map that no longer matches the code.
+2. **Review the whole feature.** Open the merge request from the feature branch to the main branch. Run round 1 of the review as `../../reference/review.md` describes, with the main branch as the fixed point, and the spec ticket together with the system map as the spec. This review looks for what no single ticket could show: terms and patterns that disagree across tickets, and a spec or a system map that no longer matches the code. Done when `[flow] review 1` is posted on that merge request.
 
-3. **Findings become tickets**, written to the checklist in `../../reference/ticket.md`, and go through `dispatch`. Return here when they are merged, and verify them on the feature's merge request.
+3. **Findings become tickets**, written to the checklist in `../../reference/ticket.md`, and go through the loop: ask the person to run `/dev-workflow:dispatch`. When they are merged, verify them on the feature's merge request (`../../reference/review.md`, Verification).
 
 4. **The person's tickets.** Tickets labelled `ready-for-human` (manual testing, deployment) are the person's. List them, with what each needs, and wait.
 

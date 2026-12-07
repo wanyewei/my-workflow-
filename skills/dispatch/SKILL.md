@@ -30,9 +30,9 @@ Find the first row that matches, do its step, then read the tracker again.
 | a ticket is `flow:waiting-for-person`, no question is open | show its brief to the person; approved or not, do as `../../reference/brief.md` says |
 | a ticket is `flow:in-review`, conditions 1 to 6 hold, no current brief | **Brief** |
 | a ticket is `flow:in-review`, the latest round's findings answered, not verified | verify (`../../reference/review.md`) |
-| a ticket is `flow:in-review`, the latest round's findings posted, not answered | send them to the implementing session, wait for `[flow] fixes` |
+| a ticket is `flow:in-review`, the latest round's findings posted, not answered | send them to the implementing session, wait for `[flow] fixes` (**Waiting**) |
 | `[flow] report` is posted, no `[flow] review` yet | **Review** |
-| a ticket is `flow:implementing`, no `[flow] report` | wait for `[flow] report` |
+| a ticket is `flow:implementing`, no `[flow] report` | wait for `[flow] report` (**Waiting**) |
 | none in progress, a ticket is `ready-for-agent` with every blocker closed | **Start** |
 | none in progress, the next ticket is `ready-for-human` | **stop**: it is the person's |
 | every ticket of the feature is closed | tell the person the feature is ready for `wrap-up` |
@@ -46,15 +46,22 @@ One ticket is in progress at a time.
 2. Update the working folder to the feature branch's tip.
 3. Post `[flow] started` on the ticket with the session name, the branch and the model.
 4. Open the implementing session in its own window: `../../scripts/launch.sh <repo> <ticket> <model> <session name> "<allowed tools from the project file>"`.
-5. Wait: run `../../scripts/wait.sh` in the background with the project's waiting limit, the session name, and the tracker command that prints the merge request's comments for `ticket-<number>`.
+5. Wait for `[flow] report` (**Waiting**).
 
 A small fix ticket, whose every decision is on the ticket, may instead run as a subagent in this session: give it the ticket number and the path of the `implement` skill's `SKILL.md`. One at a time.
+
+## Waiting
+
+Run in the background: `../../scripts/wait.sh <the project's waiting limit> <session name> "<marker>" <the tracker command that prints the merge request's comments for ticket-<number>>`. For a subagent, give `-` as the session name. It prints one line:
+
+- `REPORTED`: read the tracker again.
+- `SESSION_GONE` or `TIMEOUT`: read the tracker once more, because the script only sees a marker posted after it started. When the marker is still missing, **stop**.
 
 ## Review
 
 1. The review begins: move the label.
 2. Run the check command yourself, unless the project file says CI does and the pipeline is green.
-3. Run the review as `../../reference/review.md` describes, through to "no unresolved comment". Send findings to the implementing session by its name.
+3. Run round 1 of the review as `../../reference/review.md` describes. Done when `[flow] review 1` is posted; the table carries the rounds from there.
 
 ## Brief
 
