@@ -26,12 +26,14 @@ Paths below are relative to this skill's base directory.
 
 7. **Project file.** Write `docs/agents/workflow.md` from `../../reference/project-file.md`, every placeholder filled. Keep its "Design to tickets" section whole. Show the person the draft before writing.
 
-8. **Pointer.** In the `## Agent skills` block of the repo's `CLAUDE.md` or `AGENTS.md` (whichever exists), add:
+8. **Pointer.** In `CLAUDE.local.md` at the repo root, created when missing, add:
 
    ```markdown
-   ### Workflow
+   ## Workflow
 
    Check command, where the system map lives, what to leave alone, and what design, spec and tickets carry in this repo. Read before talking a request through, slicing tickets, or implementing one. See `docs/agents/workflow.md`.
    ```
+
+9. **Keep both out of git.** The project file and the pointer are the person's own; the system map and the tracker setup files stay in the repo. Add `docs/agents/workflow.md` and `CLAUDE.local.md` to `.git/info/exclude`, which applies on this machine only. Done when `git status` lists neither. When the repo has an `AGENTS.md` and no `CLAUDE.md`, ask the person to run `/context` and confirm `AGENTS.md` still loads beside `CLAUDE.local.md`.
 
 Finish by telling the person what is set, what is still missing (CI, written standards for some area), and that the next step for a new request is the design interview.

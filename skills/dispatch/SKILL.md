@@ -115,4 +115,4 @@ Stop and tell the person, in one message that says what you saw and what you rec
 
 ## Worktrees
 
-Tickets run one at a time in the main folder. Open worktrees only when the person asks for tickets to run at the same time, and then: worktrees are for agents and the person stays in the main folder; you remove each one right after its merge; you list them at the start of every session.
+Tickets run one at a time in the main folder. Open worktrees only when the person asks for tickets to run at the same time, and then: worktrees are for agents and the person stays in the main folder; you remove each one right after its merge; you list them at the start of every session. The project file and `CLAUDE.local.md` are not in git, so copy both into each worktree you open.

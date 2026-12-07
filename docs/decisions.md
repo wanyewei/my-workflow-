@@ -46,6 +46,8 @@ Until a project has CI, the dispatching side runs the check command itself befor
 
 It names the check command, where the coding standards and domain docs are, and what must not be touched. When it conflicts with this workflow, the project file wins.
 
+The project file and the pointer to it stay out of the project's git: the file is listed in `.git/info/exclude`, and the pointer is written in `CLAUDE.local.md`, listed there too. The system map, the tracker's labels and comments, and the files the existing skills' own setup writes are shared with the project as before. Decided by the person on 2026-12-07, before any run: this workflow is theirs, carried from project to project, and a project's other contributors have not agreed to it. A worktree does not get files that are not in git, so the dispatching side copies both into any worktree it opens.
+
 ### A system map in the repo
 
 One component diagram (the browser, the server, each external system, and what each is responsible for), one sequence diagram per main feature, and the business rules, one line each. Diagrams are text, so they are versioned with the code and rendered by the tracker.
