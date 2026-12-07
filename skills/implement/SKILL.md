@@ -32,6 +32,6 @@ Stay inside the ticket: what is under Not in this ticket and what the project fi
 
 ## After the report
 
-The dispatching side sends you the review's findings. Answer every one in a single `[flow] fixes <n>` comment, as `../../reference/review.md` describes: `fixed` with the commit, `not valid` with the reason, or `needs the person`. A judgement call is yours to settle; write the reason either way. Push the fixes, run the check command again, and wait.
+The dispatching side sends you the review's findings as a message from its session. Answer every one in a single `[flow] fixes <n>` comment, as `../../reference/review.md` describes: `fixed` with the commit, `not valid` with the reason, or `needs the person`. A judgement call is yours to settle; write the reason either way. Push the fixes, run the check command again, and wait.
 
 You are done when the dispatching side tells you the merge request is merged. The merge, the ticket and this window are closed by the dispatching side.

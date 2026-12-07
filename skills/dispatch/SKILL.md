@@ -16,8 +16,8 @@ Paths below are relative to this skill's base directory. The project file is the
 ## Start of a session
 
 1. Read the project file and the feature's parent ticket.
-2. List the feature's tickets with their labels, the open merge requests into the feature branch, the worktrees (`git worktree list`), and the working folder's status.
-3. Anything left from before (an extra worktree, a window for a merged ticket, uncommitted changes) is a **stop**.
+2. List the feature's tickets with their labels, the open merge requests into the feature branch, the worktrees (`git worktree list`), the live sessions (`ListAgents`), and the working folder's status.
+3. Anything left from before (an extra worktree, a live session named for a merged ticket, uncommitted changes) is a **stop**.
 
 ## The table
 
@@ -30,7 +30,7 @@ Find the first row that matches, do its step, then read the tracker again.
 | a ticket is `flow:waiting-for-person`, no question is open | show its brief to the person; approved or not, do as `../../reference/brief.md` says |
 | a ticket is `flow:in-review`, conditions 1 to 6 hold, no current brief | **Brief** |
 | a ticket is `flow:in-review`, the latest round's findings answered, not verified | verify (`../../reference/review.md`) |
-| a ticket is `flow:in-review`, the latest round's findings posted, not answered | send them to the implementing session, wait for `[flow] fixes` (**Waiting**) |
+| a ticket is `flow:in-review`, the latest round's findings posted, not answered | send them to the implementing session (**Sending**), wait for `[flow] fixes` (**Waiting**) |
 | `[flow] report` is posted, no `[flow] review` yet | **Review** |
 | a ticket is `flow:implementing`, no `[flow] report` | wait for `[flow] report` (**Waiting**) |
 | none in progress, a ticket is `ready-for-agent` with every blocker closed | **Start** |
@@ -49,6 +49,10 @@ One ticket is in progress at a time.
 5. Wait for `[flow] report` (**Waiting**).
 
 A small fix ticket, whose every decision is on the ticket, may instead run as a subagent in this session: give it the ticket number and the path of the `implement` skill's `SKILL.md`. One at a time.
+
+## Sending
+
+To send to the implementing session, use `SendMessage` with its session name, the one in the ticket's `[flow] started` comment. A successful send means the message reached that session's inbox. When a notice says the session holds or refuses it, **stop**.
 
 ## Waiting
 
@@ -83,7 +87,7 @@ Once `[flow] approved` is posted, as one action:
 
 1. Merge into the feature branch.
 2. Close the ticket. Closing is explicit: a merge into a branch other than the main one may leave the ticket open.
-3. Tell the implementing session it is merged; close its window (`../../scripts/close.sh <session name>`).
+3. Tell the implementing session it is merged (**Sending**); close its window (`../../scripts/close.sh <session name>`).
 4. Delete the ticket branch, and the worktree if one was opened.
 
 Then tidy:
