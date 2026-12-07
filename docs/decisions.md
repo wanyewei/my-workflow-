@@ -229,6 +229,8 @@ The implementing session reads code, writes code, runs tests and debugs, so it c
 
 The ticket names the model; the person may change it.
 
+Rule 5 has a way out, decided on 2026-12-07 before any run: when the same failure is still there after three attempts, the session reports `not finished`, tells the person and waits, and the person looks into it with that session. "Report only when it passes" had no end when the check could not be made to pass, and nothing said when `not finished` was to be used. The number three is a first guess; correct it from real runs.
+
 Not included: writing tests first, and given/when/then wording or tooling. No failure so far came from their absence. Criteria are already written as behaviour a user can see, each says how it is checked, and rule 3 makes the test exist. Candidate if a review ever cannot match criteria to tests: test titles repeat the criterion's sentence.
 
 Why: commits carried no ticket number. A user-facing flow had no browser check and a review found that two rounds later. Some sessions chose between two readings of a ticket on their own and wrote the choice in the report.

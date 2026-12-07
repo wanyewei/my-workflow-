@@ -19,6 +19,7 @@ One ticket is in progress in each; the rest of the feature is closed or not star
 | 11 | `flow:waiting-for-person`, a `[flow] question` with no answer, `[flow] report` posted | put the question to the person | `flow:in-review` after `[flow] answer` |
 | 12 | `flow:in-review`, the person did not approve: `[flow] review 2` is newer than the brief, no `[flow] fixes 2` | send the findings, wait for `[flow] fixes` | unchanged |
 | 13 | `flow:in-review`, `[flow] fixes 2` verified, conditions 1 to 6 hold, the only brief is older than `[flow] review 2` | **Brief** | `flow:waiting-for-person` |
+| 16 | `flow:implementing`, the latest `[flow] report` says `not finished` (the check command kept failing) | **stop** | unchanged; a later `[flow] report` saying `done` leads to **Review** |
 | 14 | nothing in progress, the next ticket is `ready-for-human` | **stop** | unchanged |
 | 15 | every ticket of the feature is closed | tell the person the feature is ready for `wrap-up` | none |
 

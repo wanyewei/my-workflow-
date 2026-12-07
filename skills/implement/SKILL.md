@@ -15,7 +15,7 @@ Paths below are relative to this skill's base directory. The project file is the
 2. **Work on `ticket-<number>`**, cut from the feature branch. Every commit subject carries the ticket number, in the repo's own subject format.
 3. **A criterion marked `(unit test)` or `(browser check)` has that test in the diff.** Expected values come from the ticket.
 4. **When the ticket is unclear, or two approaches both fit, ask and stop.** Follow `../../reference/question.md`. Your recommendation goes in the question; the work waits for the answer.
-5. **Run the check command.** Report when it passes. Keep every check as strict as you found it.
+5. **Run the check command.** Report `done` when it passes. Keep every check as strict as you found it. When the same failure is still there after three attempts to fix it, stop trying: report `not finished` with the failing output and what you tried, tell the person in this session, and wait for them.
 6. **Report on the merge request**, in the format of `../../reference/report.md`.
 
 Stay inside the ticket: what is under Not in this ticket and what the project file says to leave alone stay untouched.
@@ -26,9 +26,9 @@ Stay inside the ticket: what is under Not in this ticket and what the project fi
 2. Create `ticket-<number>` from the branch this folder is on when you start: the dispatching side has put it on the feature branch's tip. Build the ticket.
 3. Change every document under Docs to update, the system map included, in this branch.
 4. Tick each acceptance criterion in the description as you check it in the way it states. Leave `(person)` boxes for the person.
-5. Run the check command until it passes.
+5. Run the check command until it passes, or until rule 5 stops you.
 6. Push the branch and open a merge request into the feature branch, its title starting with the ticket number, its description written with the `pr` skill.
-7. Post the report. Then wait in this session.
+7. Post the report, `done` or `not finished`. Then wait in this session.
 
 ## After the report
 

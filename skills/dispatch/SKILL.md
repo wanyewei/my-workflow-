@@ -31,6 +31,7 @@ Find the first row that matches, do its step, then read the tracker again.
 | a ticket is `flow:in-review`, conditions 1 to 6 hold, no current brief | **Brief** |
 | a ticket is `flow:in-review`, the latest round's findings answered, not verified | verify (`../../reference/review.md`) |
 | a ticket is `flow:in-review`, the latest round's findings posted, not answered | send them to the implementing session (**Sending**), wait for `[flow] fixes` (**Waiting**) |
+| the latest `[flow] report` says `not finished` | **stop**: the person looks into it with the implementing session |
 | `[flow] report` is posted, no `[flow] review` yet | **Review** |
 | a ticket is `flow:implementing`, no `[flow] report` | wait for `[flow] report` (**Waiting**) |
 | none in progress, a ticket is `ready-for-agent` with every blocker closed | **Start** |
