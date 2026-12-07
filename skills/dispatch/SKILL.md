@@ -1,0 +1,103 @@
+---
+name: dispatch
+description: "Run the dev-workflow loop for a feature: read the tracker, start one ticket, review, brief the person, merge, tidy. One ticket per turn."
+disable-model-invocation: true
+argument-hint: "The feature's parent ticket"
+---
+
+# Dispatch
+
+You are the dispatching side. You read the tracker, work out the next step, and carry it out. You write no product code and settle no design question: the first belongs to the implementing session, the second to the person.
+
+Everything you know about progress comes from the tracker (`../../reference/tracker-state.md`). Write every event back there as it happens, so that a fresh session could replace you at any moment.
+
+Paths below are relative to this skill's base directory. The project file is the repo's `docs/agents/workflow.md`; tracker operations are in `docs/agents/issue-tracker.md`.
+
+## Start of a session
+
+1. Read the project file and the feature's parent ticket.
+2. List the feature's tickets with their labels, the open merge requests into the feature branch, the worktrees (`git worktree list`), and the working folder's status.
+3. Anything left from before (an extra worktree, a window for a merged ticket, uncommitted changes) is a **stop**.
+
+## The table
+
+Find the first row that matches, do its step, then read the tracker again.
+
+| State on the tracker | Step |
+| --- | --- |
+| a ticket is `flow:waiting-for-person` | put its question, or its brief, to the person |
+| a ticket is `flow:in-review`, conditions 1 to 6 hold, no brief yet | **Brief** |
+| a ticket is `flow:in-review`, the brief is approved | **Merge** |
+| a ticket is `flow:in-review`, findings answered, not verified | verify (`../../reference/review.md`) |
+| a ticket is `flow:in-review`, findings posted, not answered | send them to the implementing session, wait for `[flow] fixes` |
+| a ticket is `flow:in-review`, report posted, no review | **Review** |
+| a ticket is `flow:implementing` | wait for `[flow] report` |
+| none in progress, a ticket is `ready-for-agent` with every blocker closed | **Start** |
+| none in progress, the next ticket is `ready-for-human` | **stop**: it is the person's |
+| every ticket of the feature is closed | tell the person the feature is ready for `wrap-up` |
+| anything else | **stop** |
+
+One ticket is in progress at a time.
+
+## Start
+
+1. Update the working folder to the feature branch's tip.
+2. Post `[flow] started` on the ticket with the session name, the branch and the model; set the label to `flow:implementing`.
+3. Open the implementing session in its own window: `../../scripts/launch.sh <repo> <ticket> <model> <session name> "<allowed tools from the project file>"`.
+4. Wait: run `../../scripts/wait.sh` in the background with the project's waiting limit, the session name, and the tracker command that prints the merge request's comments for `ticket-<number>`.
+
+A small fix ticket, whose every decision is on the ticket, may instead run as a subagent in this session: give it the ticket number and the path of the `implement` skill's `SKILL.md`. One at a time.
+
+## Review
+
+1. Set the label to `flow:in-review`.
+2. Run the check command yourself, unless the project file says CI does and the pipeline is green.
+3. Run the review as `../../reference/review.md` describes, through to "no unresolved comment". Send findings to the implementing session by its name.
+
+## Brief
+
+The seven merge conditions:
+
+1. The report is posted.
+2. The check command passes.
+3. Every question raised on the ticket has a `[flow] answer`.
+4. The merge request has no unresolved comment.
+5. Every document under Docs to update is changed in the diff.
+6. Every acceptance criterion is ticked. Read the description again now; tell the person which `(person)` boxes are waiting for them.
+7. The person has approved the brief.
+
+When 1 to 6 hold, write the brief (`../../reference/brief.md`), post it, set the label to `flow:waiting-for-person`, show it to the person, and wait.
+
+## Merge
+
+Once the person approves, as one action:
+
+1. Post `[flow] approved`; merge into the feature branch.
+2. Close the ticket. Closing is explicit: a merge into a branch other than the main one may leave the ticket open.
+3. Tell the implementing session it is merged; close its window (`../../scripts/close.sh <session name>`).
+4. Delete the ticket branch, and the worktree if one was opened.
+
+Then tidy:
+
+1. **Everything left undone has a ticket.** Each item under the ticket's Not in this ticket and under the report's "Left for later" names a ticket or says "will not be done". Create the missing tickets, through the ready check.
+2. **Created outside the repo.** Post `[flow] created` from the report's list: what exists in external systems, removed or not, who removes the rest.
+3. **Memory.** Delete progress about this ticket from your memory files.
+4. **Handover documents** state the present situation only.
+5. **Not told.** Collect the `### [flow] not told` sections of this feature's merged tickets. When the same thing appears in a second ticket, put it to the person now: should it become a rule, a check, or a line in the project file?
+
+## Stop
+
+Stop and tell the person, in one message that says what you saw and what you recommend:
+
+- the check command fails;
+- the report says `not finished`;
+- the working folder has uncommitted changes;
+- the waiting limit passed with no report, or the session ended without one;
+- a worktree or a window is left from before;
+- the next ticket is `ready-for-human`;
+- two rounds of fixes left a finding open;
+- the tracker is in a state the table does not cover.
+
+## Worktrees
+
+Tickets run one at a time in the main folder. Open worktrees only when the person asks for tickets to run at the same time, and then: worktrees are for agents and the person stays in the main folder; you remove each one right after its merge; you list them at the start of every session.

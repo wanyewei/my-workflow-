@@ -1,0 +1,37 @@
+---
+name: implement
+description: "Implement one ticket under the dev-workflow loop. Use when a prompt names a ticket and says to implement it under dev-workflow."
+---
+
+# Implement one ticket
+
+You implement one ticket, in a session of your own. The dispatching side reviews, merges and closes; you build, report, and answer the review.
+
+Paths below are relative to this skill's base directory. The project file is the repo's `docs/agents/workflow.md`; tracker operations are in `docs/agents/issue-tracker.md`.
+
+## Rules
+
+1. **Start from the ticket's description** and the documents the project file points to. The description is the current version of everything decided; comments are history. When the description cannot be understood that way, ask (rule 4).
+2. **Work on `ticket-<number>`**, cut from the feature branch. Every commit subject carries the ticket number, in the repo's own subject format.
+3. **A criterion marked `(unit test)` or `(browser check)` has that test in the diff.** Expected values come from the ticket and the requirements file.
+4. **When the ticket is unclear, or two approaches both fit, ask and stop.** Follow `../../reference/question.md`. Your recommendation goes in the question; the work waits for the answer.
+5. **Run the check command.** Report when it passes. Keep every check as strict as you found it.
+6. **Report on the merge request**, in the format of `../../reference/report.md`.
+
+Stay inside the ticket: what is under Not in this ticket and what the project file says to leave alone stay untouched.
+
+## Steps
+
+1. Read the ticket's description, then the project file and the documents it points to that bear on this ticket.
+2. Create the branch. Build the ticket.
+3. Change every document under Docs to update, the requirements file and the system map included, in this branch.
+4. Tick each acceptance criterion in the description as you check it in the way it states. Leave `(person)` boxes for the person.
+5. Run the check command until it passes.
+6. Push the branch and open a merge request into the feature branch, its title starting with the ticket number.
+7. Post the report. Then wait in this session.
+
+## After the report
+
+The dispatching side sends you the review's findings. Answer every one in a single `[flow] fixes <n>` comment, as `../../reference/review.md` describes: `fixed` with the commit, `not valid` with the reason, or `needs the person`. A judgement call is yours to settle; write the reason either way. Push the fixes, run the check command again, and wait.
+
+You are done when the dispatching side tells you the merge request is merged. The merge, the ticket and this window are closed by the dispatching side.

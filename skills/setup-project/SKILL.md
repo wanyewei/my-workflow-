@@ -1,0 +1,37 @@
+---
+name: setup-project
+description: "Prepare a repo for the dev-workflow loop: one check command, the project file, labels and the system map. Run once per repo."
+disable-model-invocation: true
+---
+
+# Set up a project
+
+Prepare this repo so the loop can run in it. Explore, show the person what you found, then take the steps in order: one step, one answer, then the next. Lead each with your recommendation.
+
+Paths below are relative to this skill's base directory.
+
+## Steps
+
+1. **Tracker.** `docs/agents/issue-tracker.md` and `docs/agents/domain.md` must exist. When one is missing, ask the person to run `/mattpocock-skills:setup-matt-pocock-skills`, and continue once they exist.
+
+2. **Explore.** Read the check and test scripts the repo already has, its CI configuration, every file that says how code is written here, the glossary and decision records, any requirements documents, and any existing overview of the system. Done when you can say, for each line of `../../reference/project-file.md`, what this repo's value is or that it has none.
+
+3. **One check command.** The repo needs a single command that runs every check, browser checks included. When the checks are spread over several commands, propose one script that runs them all and add it once the person agrees. Run it. Done when it exits clean, or the person has seen the failures and said what to do about them.
+
+4. **CI.** Record whether CI runs the check command on every merge request and blocks the merge when it is red. When there is none, write the `none:` line in the project file and tell the person that the dispatching side will run the check command itself until CI exists.
+
+5. **Labels.** Create each label from `../../reference/tracker-state.md` that the tracker lacks.
+
+6. **System map.** When the repo has none, draw one from the code as `../../reference/system-map.md` describes, and go through it with the person diagram by diagram. Done when the person has agreed to each diagram.
+
+7. **Project file.** Write `docs/agents/workflow.md` from `../../reference/project-file.md`, every placeholder filled. Keep its "Before design work" section whole. Show the person the draft before writing.
+
+8. **Pointer.** In the `## Agent skills` block of the repo's `CLAUDE.md` or `AGENTS.md` (whichever exists), add:
+
+   ```markdown
+   ### Workflow
+
+   Check command, where requirements and the system map live, what to leave alone, and what to do before design work. See `docs/agents/workflow.md`.
+   ```
+
+Finish by telling the person what is set, what is still missing (CI, written standards for some area), and that the next step for a new request is the design interview.

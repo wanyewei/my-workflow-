@@ -1,5 +1,7 @@
 {
   "name": "dev-workflow",
-  "version": "0.0.1",
-  "description": "A ticket-driven development workflow for coding agents: tickets and marker comments on the issue tracker, roles for implementing, reviewing, fixing and verifying, and the points where a person decides."
+  "version": "0.1.0",
+  "description": "A ticket-driven loop for coding agents: tickets that stand in for the spec, one session per ticket, a review before every merge, progress kept on the issue tracker, and fixed points where a person decides.",
+  "repository": "https://github.com/wanyewei/my-workflow-",
+  "license": "MIT"
 }

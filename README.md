@@ -1,15 +1,44 @@
 # dev-workflow
 
-A ticket-driven development workflow for coding agents, packaged as a Claude Code plugin so every project uses the same one.
+A ticket-driven development loop for coding agents, packaged as a Claude Code plugin.
 
-Status: skeleton only. The workflow itself is still being designed.
+Two flows and one hand-over between them:
+
+| | Design to tickets | The loop |
+| --- | --- | --- |
+| Led by | the person | the agent, with fixed points where the person comes in |
+| Produces | tickets labelled ready | merged code |
+
+The only thing handed across is a ticket that can be finished by reading only that ticket.
+
+## Skills
+
+| Skill | When |
+| --- | --- |
+| `/dev-workflow:setup-project` | once per repo: check command, project file, labels, system map |
+| `/dev-workflow:write-tickets` | after the design: bring a feature's tickets up to ready |
+| `/dev-workflow:dispatch` | run the loop: one ticket at a time, review, brief, merge, tidy |
+| `dev-workflow:implement` | started by `dispatch` in its own window, one per ticket |
+| `/dev-workflow:wrap-up` | after the last ticket: whole-feature review, merge to main, retro |
+
+## Requires
+
+- [mattpocock/skills](https://github.com/mattpocock/skills), for the design interview, slicing tickets, the two-axis review and the retro. Run its setup skill in the repo first.
+- An issue tracker with a command-line client (`gh` or `glab`).
+- macOS Terminal, for `scripts/launch.sh` and `scripts/close.sh`. `scripts/wait.sh` runs anywhere.
+
+## Install
+
+```
+/plugin marketplace add wanyewei/my-workflow-
+/plugin install dev-workflow@dev-workflow
+```
 
 ## Layout
 
-- `.claude-plugin/`: what makes this folder a plugin (and a one-plugin marketplace).
-- `skills/`: one folder per skill, each with a `SKILL.md`. Commands a person types and the working rules of each role live here.
-- `docs/`: reference files the skills point to.
-
-What belongs here is the part that is the same in every project. What differs per project (its check command, where its coding standards are, how it deploys) stays in that project's own repo.
+- `skills/`: the five skills.
+- `reference/`: what several skills share: ticket checklist, tracker labels and markers, report, review, question, brief, system map, project file template.
+- `scripts/`: open a session in its own window, wait for a marker, close the window.
+- `docs/decisions.md`: every rule with the concrete failure behind it. A rule with no failure behind it does not go in.
 
 Nothing specific to one company or project goes in this repo: no hostnames, ticket numbers, account names or internal links.

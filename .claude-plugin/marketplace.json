@@ -1,11 +1,14 @@
 {
   "name": "dev-workflow",
-  "description": "A ticket-driven development workflow for coding agents, as an installable Claude Code plugin.",
+  "owner": {
+    "name": "wanyewei"
+  },
+  "description": "A ticket-driven development loop for coding agents, as an installable Claude Code plugin.",
   "plugins": [
     {
       "name": "dev-workflow",
       "source": "./",
-      "description": "Tickets, roles, review loop and the points where a person decides."
+      "description": "Tickets, one session per ticket, review before every merge, and the points where a person decides."
     }
   ]
 }
