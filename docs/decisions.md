@@ -183,7 +183,7 @@ Why: tickets were closed once the report was posted and the checks passed. Decis
 
 ### A brief before every merge
 
-A comment on the merge request, marker on the first line, in six parts:
+A comment on the merge request, marker on the first line, in seven parts (the seventh, what the session decided itself, added 2026-12-11):
 
 1. One sentence: what a user can now do, or which behaviour changed.
 2. Where it sits on the map: the feature's sequence diagram with the changed steps marked; before and after when the flow changed, "no flow changes" when it did not.
@@ -325,7 +325,7 @@ In order:
 3. Findings become tickets and go through stage 3.
 4. The person does the tickets marked for a person: manual testing, deployment.
 5. Merge to the main branch, by the dispatching side once the person agrees.
-6. Retro, with the person, run with the existing `retro` skill. This workflow supplies its input as one list, all collected by marker: the "what I was not told" entries, the counts of how decisions were answered, the number of fix rounds per ticket, each time the dispatching side stopped and why. The retro is finished when no entry on the list lacks a written outcome.
+6. Retro, with the person, run with the existing `retro` skill. This workflow supplies its input as one list, all collected by marker: the "what I was not told" entries, the counts of how decisions were answered, the number of fix rounds per ticket. The retro is finished when no entry on the list lacks a written outcome.
 7. Apply the outcomes; cut the agent's memory for this feature down to a few lines.
 
 Limit of the retro's input: a session does not write down what it never noticed. Those are found by the review and by the person's testing.
@@ -339,3 +339,20 @@ Why: every ticket was closed while deployment, manual testing, the parent ticket
 3. Before dispatching, list the existing worktrees and deal with any left over.
 
 Why: worktrees were left open and kept their branches locked, so the main folder could not switch to them. The person edited files in one folder while the server ran from another.
+
+## Changes after the blank-child-tickets retro (2026-12-11)
+
+Settled with the person at the wrap-up of jira-board #52. Each line: the change, then the failure behind it.
+
+1. The person's `ready-for-human` tickets are done at the wrap-up's step 4, after the whole-feature review's fixes merge; the dispatch table sends the feature to `wrap-up` when only those tickets are open. Why: acceptance on the RD host was done before the whole-feature review, a finding then changed the accepted path, and the feature needed a second deployment and a second acceptance.
+2. An implementing session stages its files by name. Why: `git add -A` committed a TypeScript build cache.
+3. The review renders every Mermaid diagram a diff changed. Why: one semicolon broke a diagram and nothing but a hand-run render showed it. A check in the check command was weighed and dropped: one occurrence did not justify a new dependency.
+4. Recording an answer also rewrites the spec ticket. Why: the spec fell five decisions behind its child tickets, and the next feature's interview was told to read it.
+5. The standards axis compares a diff with names and patterns already on the feature branch. Why: two tickets wrote one flow's state in two ways; each passed its own review, and unifying them cost a ticket after acceptance.
+6. A ticket points to a place by file and quoted text; a line number never stands alone. On trial: check at the next wrap-up whether sessions still report places they could not find.
+7. A documents-only diff of 30 lines or fewer is reviewed by the dispatching side without subagents. Why: three merge requests were already reviewed that way against the written rule.
+8. The count of the dispatching side's stops is no longer gathered for the retro. Why: no marker recorded them, no decision used the count, and the person is present at every stop.
+9. Questions come in two classes. A session asks and stops for what changes a user-visible behaviour or business rule, an external write, the ticket's scope, or a ticket that contradicts itself. It decides names, places on the screen and implementation details itself, lists them in the report, and the brief shows them. Why: of 21 decisions 14 were as recommended, 3 after discussion, 2 chosen otherwise; one question waited thirteen hours for an as-recommended answer; and three behaviour decisions reached the person only in a brief because the old rule drew no line.
+10. Every brief is still approved. Why: 11 of 11 were approved first time, yet briefs surfaced one behaviour decision and one follow-up ticket, and the two-class rule relies on the person reading each one.
+
+Dropped: a check for Chinese domain terms in English prose (review caught all three cases cheaply); requiring tickets to name every new label and field in both languages (five names chosen by sessions were all accepted).

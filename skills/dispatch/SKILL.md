@@ -35,7 +35,8 @@ Find the first row that matches, do its step, then read the tracker again.
 | `[flow] report` is posted, no `[flow] review` yet | **Review** |
 | a ticket is `flow:implementing`, no `[flow] report` | wait for `[flow] report` (**Waiting**) |
 | none in progress, a ticket is `ready-for-agent` with every blocker closed | **Start** |
-| none in progress, the next ticket is `ready-for-human` | **stop**: it is the person's |
+| none in progress, every open ticket of the feature is `ready-for-human` | tell the person the feature is ready for `wrap-up`: their tickets are done at its step 4, after the whole-feature review |
+| none in progress, the next ticket is `ready-for-human` and other tickets wait on it | **stop**: it is the person's |
 | every ticket of the feature is closed | tell the person the feature is ready for `wrap-up` |
 | anything else | **stop** |
 
@@ -109,7 +110,7 @@ Stop and tell the person, in one message that says what you saw and what you rec
 - the working folder has uncommitted changes;
 - the waiting limit passed with no report, or the session ended without one;
 - a worktree or a window is left from before;
-- the next ticket is `ready-for-human`;
+- the next ticket is `ready-for-human` and other tickets wait on it;
 - two rounds of fixes left a finding open;
 - the tracker is in a state the table does not cover.
 

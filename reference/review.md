@@ -4,11 +4,13 @@ Every ticket, whatever its size, gets one full review before its merge. After fi
 
 ## Round 1: the full review
 
-1. Run the two-axis review (the `code-review` skill) with the feature branch as the fixed point, so the diff is this ticket's own. Standards sources: the files the project file lists. Spec source: the ticket's description. For the whole-feature review at the wrap-up, the fixed point is the main branch and the spec source is the spec ticket together with the system map.
+1. Run the two-axis review (the `code-review` skill) with the feature branch as the fixed point, so the diff is this ticket's own. A diff that changes only documents and is 30 lines or fewer is read on both axes by the dispatching side itself, without subagents; the summary says so. Standards sources: the files the project file lists. Spec source: the ticket's description. For the whole-feature review at the wrap-up, the fixed point is the main branch and the spec source is the spec ticket together with the system map.
 2. Each finding quotes the sentence it breaks: the line of the standard, or the line of the ticket. Send back any finding that quotes nothing.
 3. Where the project has no written standard, the standards axis reports the ticket's requirements and the smell baseline only. It infers no house style.
-4. **Check every finding against the ticket's Decisions and its `[flow] answer` comments before posting.** Drop what is already decided, and say in the summary how many were dropped and which decision covered each.
-5. Post each remaining finding as a comment on the line it is about. Post the summary as one comment, first line `[flow] review 1`: the count per axis, then one line per finding, hard violations apart from judgement calls.
+4. The standards axis compares the diff with what the feature branch already holds. A concept that has a name or a pattern there and gets a different one in this diff is a judgement call.
+5. When the diff touches a Mermaid block, render every diagram it changed. One that fails to render is a hard finding.
+6. **Check every finding against the ticket's Decisions and its `[flow] answer` comments before posting.** Drop what is already decided, and say in the summary how many were dropped and which decision covered each.
+7. Post each remaining finding as a comment on the line it is about. Post the summary as one comment, first line `[flow] review 1`: the count per axis, then one line per finding, hard violations apart from judgement calls.
 
 ## The implementing session's answer
 

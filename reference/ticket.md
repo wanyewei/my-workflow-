@@ -18,6 +18,8 @@ Parent, What to build, Acceptance criteria and Blocked by come from the slicing 
 | Blocked by | tickets that must close first; "none" is written out |
 | Model | the model suggested for the implementing session |
 
+Point to a place in code or a document by its file and a quoted sentence or name. A line number may go with it, never alone: lines move when an earlier ticket merges.
+
 ## The description is the current version
 
 When a decision changes, rewrite the description, then post a `[flow] answer` comment saying what changed and why. Both, every time. Comments are the history.

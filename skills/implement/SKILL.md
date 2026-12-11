@@ -12,9 +12,9 @@ Paths below are relative to this skill's base directory. The project file is the
 ## Rules
 
 1. **Start from the ticket's description** and the documents the project file points to. The description is the current version of everything decided; comments are history. When the description cannot be understood that way, ask (rule 4).
-2. **Work on `ticket-<number>`**, cut from the feature branch. Every commit subject carries the ticket number, in the repo's own subject format.
+2. **Work on `ticket-<number>`**, cut from the feature branch. Every commit subject carries the ticket number, in the repo's own subject format. Stage the files you changed by name.
 3. **A criterion marked `(unit test)` or `(browser check)` has that test in the diff.** Expected values come from the ticket.
-4. **When the ticket is unclear, or two approaches both fit, ask and stop.** Follow `../../reference/question.md`. Your recommendation goes in the question; the work waits for the answer.
+4. **Ask and stop when the ticket leaves open something that changes what a user sees or a business rule, writes to an external system, or changes the ticket's scope, or when the ticket contradicts itself.** Follow `../../reference/question.md`. Your recommendation goes in the question; the work waits for the answer. A name, a place on the screen or an implementation detail the ticket leaves open is yours to decide: list each under the report's Decided myself.
 5. **Run the check command.** Report `done` when it passes. Keep every check as strict as you found it. When the same failure is still there after three attempts to fix it, stop trying: report `not finished` with the failing output and what you tried, tell the person in this session, and wait for them.
 6. **Report on the merge request**, in the format of `../../reference/report.md`.
 

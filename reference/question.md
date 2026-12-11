@@ -1,6 +1,8 @@
 # A question for the person
 
-Three things send a question to the person: the implementing session finds the ticket unclear or sees two approaches that both fit; the implementing session and the review disagree on a finding; two rounds of fixes left something open.
+Three things send a question to the person: the ticket leaves open something that changes what a user sees or a business rule, writes to an external system or changes the ticket's scope, or the ticket contradicts itself; the implementing session and the review disagree on a finding; two rounds of fixes left something open.
+
+A name, a place on the screen or an implementation detail the ticket leaves open is the implementing session's to decide. It lists each in its report (`report.md`, Decided myself), and the brief shows them to the person.
 
 ## Asking
 
@@ -23,7 +25,7 @@ The dispatching side brings open questions to the person one at a time, in the p
    - `chose otherwise`.
 2. Bring the description's Decisions up to date.
 3. When a flow or a business rule changed, add the system map to the ticket's Docs to update.
-4. Read the descriptions of the other open tickets of this feature. Rewrite any the decision touches, each with its own `[flow] answer` comment.
+4. Read the spec ticket and the descriptions of the other open tickets of this feature. Rewrite any the decision touches, each with its own `[flow] answer` comment.
 5. Move the ticket's label (`tracker-state.md`, Transitions), once no question on it is left open.
 
 Done when all five are done; an answer that lives only in a conversation is lost when that session closes.

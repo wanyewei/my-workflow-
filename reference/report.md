@@ -10,6 +10,7 @@ One comment on the merge request. First line: `[flow] report`.
 6. **Docs updated**: each document under Docs to update, with the commit that changed it.
 7. **Created outside the repo**: anything this session created in an external system, and whether it was removed. "Nothing" is written out.
 8. **Left for later**: anything this ticket leaves undone that the ticket's own Not in this ticket does not list.
+9. **Decided myself**: each name, place on the screen or implementation detail the ticket left open, and what was chosen. "Nothing" is written out.
 
 Then, under the heading `### [flow] not told`:
 

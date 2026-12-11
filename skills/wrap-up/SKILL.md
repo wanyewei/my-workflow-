@@ -13,21 +13,20 @@ Paths below are relative to this skill's base directory. The project file is the
 
 ## Steps
 
-1. **Reconcile.** Every child ticket listed on the parent is closed, or says where it moved. Done when you can show the person the list with a state beside each.
+1. **Reconcile.** Every child ticket listed on the parent is closed, or says where it moved. Tickets labelled `ready-for-human` stay open until step 4. Done when you can show the person the list with a state beside each.
 
 2. **Review the whole feature.** Open the merge request from the feature branch to the main branch. Run round 1 of the review as `../../reference/review.md` describes, with the main branch as the fixed point, and the spec ticket together with the system map as the spec. This review looks for what no single ticket could show: terms and patterns that disagree across tickets, and a spec or a system map that no longer matches the code. Done when `[flow] review 1` is posted on that merge request.
 
 3. **Findings become tickets**, written to the checklist in `../../reference/ticket.md`, and go through the loop: ask the person to run `/dev-workflow:dispatch`. When they are merged, verify them on the feature's merge request (`../../reference/review.md`, Verification).
 
-4. **The person's tickets.** Tickets labelled `ready-for-human` (manual testing, deployment) are the person's. List them, with what each needs, and wait.
+4. **The person's tickets.** Tickets labelled `ready-for-human` (manual testing, deployment) are the person's. They are done now, on the feature branch as step 3 left it, so what the person tests is what gets merged. List them, with what each needs, and wait.
 
 5. **Merge to the main branch** once the person says so.
 
 6. **Retro**, with the person. Gather, by marker, for every ticket of the feature:
    - every line under `### [flow] not told`;
    - every `[flow] answer`, counted as `as recommended`, `after discussion`, `chose otherwise`;
-   - the number of fix rounds;
-   - every time the dispatching side stopped, and why.
+   - the number of fix rounds.
 
    Write them as one numbered list and show it to the person. Ask them to run `/mattpocock-skills:retro` on this feature with that list as its starting candidates. The retro is finished when no entry on the list lacks a written outcome, "nothing, because…" included.
 

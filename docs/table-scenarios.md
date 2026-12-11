@@ -20,7 +20,8 @@ One ticket is in progress in each; the rest of the feature is closed or not star
 | 12 | `flow:in-review`, the person did not approve: `[flow] review 2` is newer than the brief, no `[flow] fixes 2` | send the findings, wait for `[flow] fixes` | unchanged |
 | 13 | `flow:in-review`, `[flow] fixes 2` verified, conditions 1 to 6 hold, the only brief is older than `[flow] review 2` | **Brief** | `flow:waiting-for-person` |
 | 16 | `flow:implementing`, the latest `[flow] report` says `not finished` (the check command kept failing) | **stop** | unchanged; a later `[flow] report` saying `done` leads to **Review** |
-| 14 | nothing in progress, the next ticket is `ready-for-human` | **stop** | unchanged |
+| 14 | nothing in progress, the next ticket is `ready-for-human` and other tickets wait on it | **stop** | unchanged |
+| 14a | nothing in progress, every open ticket of the feature is `ready-for-human` | tell the person the feature is ready for `wrap-up` | unchanged |
 | 15 | every ticket of the feature is closed | tell the person the feature is ready for `wrap-up` | none |
 
 Scenarios 3, 9, 10 and 11 are the holes found on 2026-12-07 by tracing the table; 8, 12 and 13 cover a brief that is not approved, which had no row.
