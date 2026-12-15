@@ -78,7 +78,7 @@ The seven merge conditions:
 3. Every question raised on the ticket has a `[flow] answer`.
 4. The merge request has no unresolved comment.
 5. Every document under Docs to update is changed in the diff.
-6. Every acceptance criterion is ticked. Read the description again now; tell the person which `(person)` boxes are waiting for them.
+6. Every acceptance criterion is ticked. You tick them (`../../reference/ticket.md`, Checkboxes): read the description again now, tick each box whose check the report names and the review verified, and tell the person which `(person)` boxes are waiting for them.
 7. The person has approved the brief.
 
 When 1 to 6 hold, write the brief (`../../reference/brief.md`), post it, show it to the person, and wait. Their answer is handled as the brief's file says: `[flow] approved`, or their points as a new round of the review.

@@ -25,7 +25,7 @@ Stay inside the ticket: what is under Not in this ticket and what the project fi
 1. Read the ticket's description, then the project file and the documents it points to that bear on this ticket.
 2. Create `ticket-<number>` from the branch this folder is on when you start: the dispatching side has put it on the feature branch's tip. Build the ticket.
 3. Change every document under Docs to update, the system map included, in this branch.
-4. Tick each acceptance criterion in the description as you check it in the way it states. Leave `(person)` boxes for the person.
+4. Check each acceptance criterion in the way it states, and name what checked it under the report's Criteria. The boxes are ticked by the dispatching side.
 5. Run the check command until it passes, or until rule 5 stops you.
 6. Push the branch and open a merge request into the feature branch, its title starting with the ticket number, its description written with the `pr` skill.
 7. Post the report, `done` or `not finished`. Then wait in this session.
@@ -33,5 +33,7 @@ Stay inside the ticket: what is under Not in this ticket and what the project fi
 ## After the report
 
 The dispatching side sends you the review's findings as a message from its session. Answer every one in a single `[flow] fixes <n>` comment, as `../../reference/review.md` describes: `fixed` with the commit, `not valid` with the reason, or `needs the person`. A judgement call is yours to settle; write the reason either way. Push the fixes, run the check command again, and wait.
+
+When the person asks you in this session to change something, record it as `../../reference/review.md` says (A change the person asks the implementing session for).
 
 You are done when the dispatching side tells you the merge request is merged. The merge, the ticket and this window are closed by the dispatching side.

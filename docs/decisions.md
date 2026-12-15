@@ -356,3 +356,16 @@ Settled with the person at the wrap-up of jira-board #52. Each line: the change,
 10. Every brief is still approved. Why: 11 of 11 were approved first time, yet briefs surfaced one behaviour decision and one follow-up ticket, and the two-class rule relies on the person reading each one.
 
 Dropped: a check for Chinese domain terms in English prose (review caught all three cases cheaply); requiring tickets to name every new label and field in both languages (five names chosen by sessions were all accepted).
+
+## Changes after the fill-in-child-tickets retro (2026-12-15)
+
+Settled with the person at the wrap-up of jira-board #62. Each line: the change, then the failure behind it.
+
+1. The review searches the whole repo for sentences the diff made wrong, and the ticket's writer does the same search before filling in Docs to update. The fix prefers one stating place and pointers to it. Why: one server rule was written in seven places (README, decision record, system map, glossary, three code comments); the per-ticket reviews, which read only the diff, missed six stale sentences, and the two reviews told to look for them found them all. The search lowers the number missed; it cannot guarantee none.
+2. The dispatching side ticks the acceptance boxes, from the report's Criteria and the review. Why: a box ticked by the session that wrote the code only repeated that session's own claim, so merge condition 6 checked nothing.
+3. The person may ask the implementing session directly for a change; that session rewrites the description, posts the `[flow] answer`, and lists the commits in a `[flow] note`. Why: the person did so on two merge requests, and nothing said how the dispatching side would learn of it.
+4. Rule 6 of 2026-12-11 (point by file and quoted text) is no longer on trial. Why: across six merge requests no session reported a place it could not find.
+
+Left to the project file (jira-board): the quick check per commit and the full check before the report; a sample of text written to an external system shown to the person before tickets; both languages on a ticket that adds screen text; a line saying the project file is outside git. The last-but-one reverses a point dropped on 2026-12-11: this time a session translated a whole form's labels with nothing to check them against.
+
+Not done: a CI job for the check command (the person: not now).

@@ -13,7 +13,7 @@ Parent, What to build, Acceptance criteria and Blocked by come from the slicing 
 | Decisions | what is settled for this ticket and why. A review does not raise these again. A decision recorded in the spec or a decision record is a link to it |
 | Where on the map | which step of which diagram in the system map this ticket changes, or "no flow changes" |
 | Acceptance criteria | checkboxes; each ends with how it is checked: `(unit test)`, `(browser check)` or `(person)` |
-| Docs to update | every document that changes with this ticket, the system map included; "none" is written out |
+| Docs to update | every document that changes with this ticket, the system map included; "none" is written out. Before filling it in, search the repo for the words that name the behaviour this ticket changes, code comments included, and list every file that states it |
 | Not in this ticket | what is left out; each item names the ticket that covers it, or says "will not be done" |
 | Blocked by | tickets that must close first; "none" is written out |
 | Model | the model suggested for the implementing session |
@@ -40,4 +40,4 @@ The dispatching side checks these before it starts a ticket, and posts the resul
 
 ## Checkboxes
 
-A box is ticked when its criterion has been checked in the way it states. A `(person)` box is ticked after the person has done it. An unticked box blocks the merge.
+The dispatching side ticks the boxes. It ticks a box once the report's Criteria names what checked that criterion and the review has verified it; a `(person)` box after the person has done it. An unticked box blocks the merge.

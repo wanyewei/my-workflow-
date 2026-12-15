@@ -9,8 +9,9 @@ Every ticket, whatever its size, gets one full review before its merge. After fi
 3. Where the project has no written standard, the standards axis reports the ticket's requirements and the smell baseline only. It infers no house style.
 4. The standards axis compares the diff with what the feature branch already holds. A concept that has a name or a pattern there and gets a different one in this diff is a judgement call.
 5. When the diff touches a Mermaid block, render every diagram it changed. One that fails to render is a hard finding.
-6. **Check every finding against the ticket's Decisions and its `[flow] answer` comments before posting.** Drop what is already decided, and say in the summary how many were dropped and which decision covered each.
-7. Post each remaining finding as a comment on the line it is about. Post the summary as one comment, first line `[flow] review 1`: the count per axis, then one line per finding, hard violations apart from judgement calls.
+6. **Search the whole repo for sentences the diff made wrong.** Take the words that name the behaviour the diff changed and search documents and code comments for them, the files outside the diff included. A sentence that now says something false is a finding; it quotes that sentence. The fix prefers one place that states the rule and pointers to it from the others, over correcting every copy.
+7. **Check every finding against the ticket's Decisions and its `[flow] answer` comments before posting.** Drop what is already decided, and say in the summary how many were dropped and which decision covered each.
+8. Post each remaining finding as a comment on the line it is about. Post the summary as one comment, first line `[flow] review 1`: the count per axis, then one line per finding, hard violations apart from judgement calls.
 
 ## The implementing session's answer
 
@@ -21,6 +22,10 @@ It answers every finding in one comment, first line `[flow] fixes <n>`, each wit
 - `needs the person`: asked as a question (`question.md`).
 
 A judgement call is the implementing session's to settle, fix or decline, with its reason written down. It goes to the person only when the two sides still disagree after that.
+
+## A change the person asks the implementing session for
+
+The person may tell the implementing session directly to change something. That session then does three things: rewrites the ticket's description where the change touches it and posts the `[flow] answer` (`ticket.md`), commits the change apart from its other work, and posts a comment on the merge request, first line `[flow] note`, listing what the person asked for and the commits. The dispatching side verifies those commits as it verifies fixes; the round does not count towards the two.
 
 ## Verification
 
