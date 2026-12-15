@@ -16,14 +16,11 @@ Everything that differs per project. When this file and the workflow disagree, t
 ## Tracker
 
 - **Dispatch tracker**: `<the tracker whose ticket numbers name branches and sessions>`; operations in `docs/agents/issue-tracker.md`
-- **Labels**: `needs-info`, `ready-for-agent`, `flow:implementing`, `flow:in-review`, `flow:waiting-for-person`, `ready-for-human`
-- **Feature branches**: `<naming>`; main branch: `<name>`
+- **Labels**: `needs-info`, `ready-for-agent`, `flow:in-progress`, `flow:waiting-for-person`, `ready-for-human`
+- **Feature branches**: `<naming>`; main branch: `<the branch features and single tickets merge into>`; release branch: `<the branch the person deploys from, or none>`
 
-## Sessions
+## The person
 
-- **Project name in session names**: `<name>`
-- **Allowed without asking in an implementing session**: `<tool patterns>`
-- **Waiting limit for a report**: `<minutes>`
 - **The person's language**: `<language for questions and briefs>`
 
 ## Leave alone
@@ -59,14 +56,16 @@ Before the spec is written, list every read, write and relied-on behaviour of ev
 
 **The diagram.** When the design is settled, draw the feature's sequence diagram into the system map and go through it with the person. Tickets come after the person agrees to it.
 
+**The screen.** When the request changes what a user sees, build a throwaway HTML draft of every changed screen with `prototype` and go through it with the person: what each field is called, its default, its help text, where it sits. Tickets come after the person agrees to it, and what was agreed goes into their Decisions.
+
 **Tickets.** Besides the slicing skill's own sections, every ticket carries:
 
 - **Decisions**: what is settled for this ticket and why; a link when the spec or a decision record already says it.
 - **Where on the map**: the step of the diagram this ticket changes, or "no flow changes".
-- **Docs to update**: every document that changes with the ticket, the system map included; "none" written out.
+- **Docs to update**: every document that changes with the ticket, the system map included; "none" written out. Search the repo first for the words that name the behaviour the ticket changes, code comments included; list every file that states it, and the words searched for.
 - **Not in this ticket**: what is left out, each with the ticket that covers it or "will not be done".
-- **Model**: the model suggested for the implementing session.
+- **Model**: the model suggested for the implementer.
 
 Every acceptance criterion ends with how it is checked: `(unit test)`, `(browser check)` or `(person)`.
 
-A ticket can be finished by reading only that ticket: the session that implements it took no part in this conversation. The description is always the current version; a changed decision is rewritten there and noted in a comment.
+A ticket can be finished by reading only that ticket: the agent that implements it took no part in this conversation. The description is always the current version; a changed decision is rewritten there and noted in a comment.

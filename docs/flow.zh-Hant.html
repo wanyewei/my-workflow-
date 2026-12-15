@@ -174,15 +174,15 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     </figure>
     <ul class="touch">
       <li><b>1</b><span><strong>回答問題。</strong>票沒寫到的事會改變使用者看到的行為或業務規則、會寫入外部系統、會改變票的範圍，或票自相矛盾、審查與實作意見不一致時，它會停下來等，不會自己選。一次一題，附選項與建議。名稱、畫面上的位置、實作細節由它自己決定，列在合併前的說明裡給你看。</span></li>
-      <li><b>2</b><span><strong>要人操作的驗收。</strong>驗收條件寫明要人實際操作的，你操作過才打勾。有沒勾的就不能合併。</span></li>
-      <li><b>3</b><span><strong>合併前同意。</strong>每張票合併前先給你一段說明，你同意才合併。不同意時，你的意見當成一輪審查交回實作的 session，修完再寫一次說明。你判斷的是行為是不是你要的、業務邏輯有沒有被理解錯；程式對不對是審查與檢查的事。</span></li>
+      <li><b>2</b><span><strong>要人操作的驗收。</strong>驗收條件寫明要人實際操作的，合併前的說明會逐條列出怎麼做。你同意說明就代表這些都做過了，派工方這時才打勾。</span></li>
+      <li><b>3</b><span><strong>合併前同意。</strong>每張票合併前先給你一段說明，你同意才合併。不同意時，你的意見當成一輪審查交回實作的 agent，修完再寫一次說明。你判斷的是行為是不是你要的、業務邏輯有沒有被理解錯；程式對不對是審查與檢查的事。</span></li>
     </ul>
-    <p>另外三種情況你也會被找：派工方停下來時、同一件「票沒告訴我的事」在第二張票又出現時、功能收尾時（手動測試、部署、同意合回 main、回顧）。</p>
+    <p>另外三種情況你也會被找：派工方停下來時、同一件「票沒告訴我的事」在第二張票又出現時、功能收尾時（手動測試、部署、同意合回主分支、回顧）。票做到一半你想改東西，直接跟派工的 session 說，或在票、MR 上留言，它會當成一輪你的意見交給實作的 agent。</p>
   </section>
 
   <section id="design">
     <h2><span class="no">細節①</span>設計到拆票</h2>
-    <p>現有的流程原樣使用，沒有加任何 skill。我們只在專案檔寫了三件要多做的事（標「專案檔」的三格），這些 skill 跑的時候會讀到。</p>
+    <p>現有的流程原樣使用，沒有加任何 skill。我們只在專案檔寫了幾件要多做的事，這些 skill 跑的時候會讀到。圖上標「專案檔」的有三格；第四件圖上沒畫：需求會動到畫面時，寫票前先用 <code>prototype</code> 做每個畫面的 HTML 草稿跟你看過（欄位名稱、預設值、說明文字、位置），你同意後才寫票。</p>
     <figure>
       <div class="canvas">
         <svg viewBox="0 0 720 706" role="img" aria-label="設計到拆票：粗談一輪後判斷大小，中兩個以上訊號就先用 wayfinder；grill-with-docs 中途卡住時岔出去用 research 或 prototype；設計定了之後跟你走一遍時序圖，過真資料清單這一關，再 to-spec、to-tickets，產出可以開工的票。">
@@ -299,15 +299,15 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
         </ul>
       </div>
     </div>
-    <p>票的原則：<strong>只讀這張票就能做完。</strong>實作的 session 沒有參與過設計的任何對話。描述永遠是現在的版本；決定改了，就改描述，再留言說改了什麼。</p>
+    <p>票的原則：<strong>只讀這張票就能做完。</strong>實作的 agent 沒有參與過設計的任何對話。描述永遠是現在的版本；決定改了，就改描述，再留言說改了什麼。</p>
   </section>
 
   <section id="loop">
     <h2><span class="no">細節②</span>loop 與你的介入點</h2>
-    <p>一次做一張。一張票 = 從功能分支開的一條分支 + 一個 MR + 一個新視窗的 session。</p>
+    <p>一次做一張。一張票 = 從功能分支開的一條分支 + 一個 MR + 一個 subagent（派工的 session 派出去的子 agent）。沒有母票的單張票從主分支開、直接合回主分支，不做功能收尾。</p>
     <figure>
       <div class="canvas">
-        <svg viewBox="0 0 728 706" role="img" aria-label="loop：派工的 session 讀 tracker、檢查開工條件、開新視窗；實作的 session 照六條規則做，不清楚就停下來問你；開 MR 貼回報後進審查；前六條成立後派工方寫合併前的說明，你同意後合併、關票、關視窗、刪分支，不同意時你的意見當成一輪審查交回實作的 session，收尾後回到最上面做下一張；票都關了、或只剩標明要人做的票，就進 wrap-up。">
+        <svg viewBox="0 0 728 706" role="img" aria-label="loop：派工的 session 讀 tracker、檢查開工條件、派出 subagent；實作的 subagent 照七條規則做，不清楚就把問題貼在票上，由派工方問你；開 MR 貼回報後進審查；前六條成立後派工方寫合併前的說明，你同意後合併、關票、刪分支，不同意時你的意見當成一輪審查交回實作的 subagent，收尾後回到最上面做下一張；票都關了、或只剩標明要人做的票，就進 wrap-up。">
           <defs>
             <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
             <marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahh" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -315,21 +315,21 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 
           <g class="grp"><rect x="14" y="30" width="230" height="604" rx="8"/><rect x="258" y="30" width="212" height="604" rx="8"/><rect x="484" y="30" width="230" height="604" rx="8"/></g>
           <text class="lane" x="129" y="20" text-anchor="middle">派工的 session</text>
-          <text class="lane" x="364" y="20" text-anchor="middle">實作的 session（新視窗）</text>
+          <text class="lane" x="364" y="20" text-anchor="middle">實作的 subagent</text>
           <text class="lane" x="599" y="20" text-anchor="middle">你</text>
 
           <g class="n-cmd"><rect x="24" y="46" width="210" height="44" rx="6"/><text class="c" x="129" y="65" text-anchor="middle">/dispatch</text><text class="s" x="129" y="81" text-anchor="middle">讀 tracker，照對照表找下一步</text></g>
           <g class="badge mine"><rect x="190" y="38" width="38" height="15" rx="4"/><text x="209" y="49">自製</text></g>
           <line class="e" x1="129" y1="90" x2="129" y2="116" marker-end="url(#a2)"/>
 
-          <g class="n-warn"><rect x="24" y="118" width="210" height="44" rx="6"/><text class="t" x="129" y="137" text-anchor="middle">檢查五條開工條件</text><text class="s" x="129" y="153" text-anchor="middle">通過就開新視窗</text></g>
+          <g class="n-warn"><rect x="24" y="118" width="210" height="44" rx="6"/><text class="t" x="129" y="137" text-anchor="middle">檢查五條開工條件</text><text class="s" x="129" y="153" text-anchor="middle">通過就派 subagent</text></g>
           <line class="e" x1="236" y1="140" x2="268" y2="140" marker-end="url(#a2)"/>
 
-          <g class="n-cmd"><rect x="270" y="118" width="188" height="44" rx="6"/><text class="c" x="364" y="137" text-anchor="middle">implement</text><text class="s" x="364" y="153" text-anchor="middle">照六條規則做</text></g>
+          <g class="n-cmd"><rect x="270" y="118" width="188" height="44" rx="6"/><text class="c" x="364" y="137" text-anchor="middle">implement</text><text class="s" x="364" y="153" text-anchor="middle">照七條規則做</text></g>
           <g class="badge mine"><rect x="414" y="110" width="38" height="15" rx="4"/><text x="433" y="121">自製</text></g>
           <line class="e h" x1="460" y1="140" x2="492" y2="140" marker-start="url(#h2)" marker-end="url(#h2)"/>
 
-          <g class="n-human"><rect x="494" y="118" width="210" height="44" rx="6"/><text class="t" x="599" y="137" text-anchor="middle">回答問題</text><text class="s" x="599" y="153" text-anchor="middle">它停下來等，一次一題</text></g>
+          <g class="n-human"><rect x="494" y="118" width="210" height="44" rx="6"/><text class="t" x="599" y="137" text-anchor="middle">回答問題</text><text class="s" x="599" y="153" text-anchor="middle">問題貼在票上，一次一題</text></g>
 
           <line class="e" x1="364" y1="162" x2="364" y2="188" marker-end="url(#a2)"/>
           <g class="n-agent"><rect x="270" y="190" width="188" height="44" rx="6"/><text class="t" x="364" y="209" text-anchor="middle">開 MR，貼實作回報</text><text class="s" x="364" y="225" text-anchor="middle">含「票沒告訴我的事」</text></g>
@@ -340,21 +340,19 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <g class="n-agent"><rect x="270" y="262" width="188" height="44" rx="6"/><text class="t" x="364" y="281" text-anchor="middle">逐項回應、修正</text><text class="s" x="364" y="297" text-anchor="middle">改了／不成立／需要你決定</text></g>
 
           <line class="e" x1="129" y1="306" x2="129" y2="332" marker-end="url(#a2)"/>
-          <g class="n-warn"><rect x="24" y="334" width="210" height="44" rx="6"/><text class="t" x="129" y="353" text-anchor="middle">確認前六條都成立</text><text class="s" x="129" y="369" text-anchor="middle">有沒勾的驗收條件就不往下</text></g>
-          <g class="n-human"><rect x="494" y="334" width="210" height="44" rx="6"/><text class="t" x="599" y="353" text-anchor="middle">做要人操作的驗收</text><text class="s" x="599" y="369" text-anchor="middle">操作過才打勾</text></g>
-          <line class="e h" x1="492" y1="356" x2="238" y2="356" marker-end="url(#h2)"/>
+          <g class="n-warn"><rect x="24" y="334" width="210" height="44" rx="6"/><text class="t" x="129" y="353" text-anchor="middle">確認前六條都成立</text><text class="s" x="129" y="369" text-anchor="middle">要人操作的驗收不擋說明</text></g>
 
           <line class="e" x1="129" y1="378" x2="129" y2="404" marker-end="url(#a2)"/>
-          <g class="n-agent"><rect x="24" y="406" width="210" height="44" rx="6"/><text class="t" x="129" y="425" text-anchor="middle">寫合併前的說明</text><text class="s" x="129" y="441" text-anchor="middle">六段，在時序圖上標出改的步驟</text></g>
+          <g class="n-agent"><rect x="24" y="406" width="210" height="44" rx="6"/><text class="t" x="129" y="425" text-anchor="middle">寫合併前的說明</text><text class="s" x="129" y="441" text-anchor="middle">七段，列出要你操作的驗收</text></g>
           <line class="e h" x1="236" y1="428" x2="490" y2="428" marker-end="url(#h2)"/>
-          <g class="n-human"><rect x="494" y="406" width="210" height="44" rx="6"/><text class="t" x="599" y="425" text-anchor="middle">看說明，同意</text><text class="s" x="599" y="441" text-anchor="middle">行為與業務邏輯對不對</text></g>
+          <g class="n-human"><rect x="494" y="406" width="210" height="44" rx="6"/><text class="t" x="599" y="425" text-anchor="middle">看說明，同意</text><text class="s" x="599" y="441" text-anchor="middle">含要你操作的驗收</text></g>
           <path class="e h" d="M599,450 V500 H238" marker-end="url(#h2)"/>
           <text class="lbl" x="608" y="468">不同意：你的意見</text>
           <text class="lbl" x="608" y="482">當一輪審查交回</text>
 
-          <g class="n-ok"><rect x="24" y="478" width="210" height="44" rx="6"/><text class="t" x="129" y="497" text-anchor="middle">合併、關票</text><text class="s" x="129" y="513" text-anchor="middle">關視窗、刪分支，一個動作做完</text></g>
+          <g class="n-ok"><rect x="24" y="478" width="210" height="44" rx="6"/><text class="t" x="129" y="497" text-anchor="middle">合併、關票</text><text class="s" x="129" y="513" text-anchor="middle">刪分支，一個動作做完</text></g>
           <line class="e" x1="129" y1="522" x2="129" y2="548" marker-end="url(#a2)"/>
-          <g class="n-agent"><rect x="24" y="550" width="210" height="44" rx="6"/><text class="t" x="129" y="569" text-anchor="middle">收尾</text><text class="s" x="129" y="585" text-anchor="middle">五件事，見下方</text></g>
+          <g class="n-agent"><rect x="24" y="550" width="210" height="44" rx="6"/><text class="t" x="129" y="569" text-anchor="middle">收尾</text><text class="s" x="129" y="585" text-anchor="middle">見下方</text></g>
           <path class="e" d="M24,572 H5 V68 H22" marker-end="url(#a2)"/>
           <text class="lbl" x="140" y="618">↺ 還有票</text>
 
@@ -366,7 +364,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <circle class="tok" r="5.5"><animateMotion dur="14s" repeatCount="indefinite" path="M129,68 V140 H364 V212 H129 V572"/></circle>
         </svg>
       </div>
-      <figcaption>橘色的線是你與流程之間的往來。收尾後還有票，就沿左邊的線回到最上面做下一張。審查由派工方開全新的 subagent 做，不佔視窗。實作的視窗從開工一直開到合併，審查要改的地方交回同一個 session。你不同意說明時也一樣：意見當成一輪審查交回去，修完再寫一次說明。</figcaption>
+      <figcaption>橘色的線是你與流程之間的往來。收尾後還有票，就沿左邊的線回到最上面做下一張。審查由派工方另開全新的 subagent 做。實作的 subagent 貼完回報、提問或回應就結束，回給派工方的話最多三行，細節都在 MR 上；審查要改的地方交回同一個 subagent，它已經不在時就派一個新的，新的只靠票和 MR 接手。你不同意說明時也一樣：意見當成一輪審查交回去，修完再寫一次說明。</figcaption>
     </figure>
     <div class="notes">
       <div>
@@ -375,19 +373,20 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <li>描述裡沒有還沒回答的問題</li>
           <li>擋住它的票都關了</li>
           <li>碰到的外部系統，真資料都拿到了</li>
-          <li>Docs to update 填了</li>
+          <li>Docs to update 填了，並寫明搜尋用的詞</li>
           <li>每條驗收條件都寫了怎麼驗</li>
         </ol>
       </div>
       <div>
-        <h3>實作的六條規則</h3>
+        <h3>實作的七條規則</h3>
         <ol>
           <li>只讀票的描述與專案檔指到的文件開工</li>
-          <li>自己的分支 <code>ticket-票號</code>，commit 帶票號，用檔名 stage 改過的檔案</li>
+          <li>自己的分支 <code>ticket-票號</code>，從功能分支開（沒有母票就從主分支開），commit 帶票號，用檔名 stage 改過的檔案</li>
           <li>寫明要用測試驗的條件，diff 裡要有那個測試</li>
           <li>會改變行為、業務規則、外部寫入或範圍的事，或票自相矛盾：停下來問。名稱、位置、實作細節自己決定並寫進回報</li>
-          <li>跑檢查指令，過了才回報完成；同一個失敗修三次還在，就回報沒做完，停下來等你一起查</li>
+          <li>跑檢查指令，過了才回報完成；同一個失敗修三次還在，就回報沒做完，派工方會停下來找你</li>
           <li>回報貼在 MR，格式固定</li>
+          <li>要講的事都寫在 tracker 上：它不能直接問你，接手的人也只看得到票和 MR。貼完該貼的就結束，回給派工方最多三行</li>
         </ol>
       </div>
       <div>
@@ -398,8 +397,8 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <li>票上提出的每個問題你都回答了</li>
           <li>MR 上沒有未解決的審查留言</li>
           <li>Docs to update 列的文件都改了</li>
-          <li>驗收條件全部打勾</li>
-          <li>你看過說明並同意</li>
+          <li>不用人操作的驗收條件都打勾了</li>
+          <li>你看過說明並同意，要你操作的驗收一併確認</li>
         </ol>
       </div>
       <div>
@@ -408,30 +407,31 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <li>一句話：使用者現在可以做什麼</li>
           <li>在時序圖上標出這張票改的步驟</li>
           <li>它實作的業務規則，用白話講</li>
-          <li>你自己怎麼試，三步以內</li>
+          <li>你自己怎麼試，三步以內；再列出每條要你操作的驗收和做法</li>
           <li>審查找到什麼、怎麼處理的</li>
-          <li>實作的 session 自己決定了哪些事</li>
+          <li>實作的 agent 自己決定了哪些事</li>
           <li>最該看的一兩個地方</li>
         </ol>
       </div>
       <div>
-        <h3>合併後的收尾，五件</h3>
+        <h3>合併後的收尾</h3>
         <ul>
           <li>沒做的事都要有票，一句話不算</li>
-          <li>在外部系統建立的東西列出來：刪了沒、誰負責</li>
+          <li>在外部系統建立的東西列出來：刪了沒、誰負責。同一則留言裡，派工方寫下這張票「流程沒告訴我的事」</li>
           <li>記憶裡這張票的進度刪掉</li>
           <li>交接文件只寫現況</li>
           <li>同一件「票沒告訴我的事」第二次出現，就問你要不要變成規則</li>
+          <li>沒有母票的單張票：開好或更新常駐的發佈 MR（見功能收尾第 5 步）</li>
+          <li>告訴你這張合併了、現在可以放心 <code>/clear</code>：進度都在 tracker 上。要不要清由你決定</li>
         </ul>
       </div>
       <div>
         <h3>派工方遇到這些就停下來告訴你</h3>
         <ul>
           <li>檢查指令沒過；票沒通過開工條件</li>
-          <li>回報說沒做完；等太久沒回報</li>
+          <li>回報說沒做完；實作的 subagent 沒貼出該貼的東西就結束</li>
           <li>工作目錄有沒 commit 的修改</li>
-          <li>有上一輪沒收的 worktree 或視窗</li>
-          <li>送給實作 session 的訊息被扣住或拒收</li>
+          <li>有上一輪沒收的 worktree</li>
           <li>下一張是標明要人做的票，而且有別的票在等它</li>
           <li>修正兩輪還有沒收完的</li>
           <li>對照表裡沒有的狀況</li>
@@ -446,7 +446,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
     <p>每張票不分大小，合併前都完整審一輪；修正之後只驗證修正的部分。只改文件、30 行以內的 diff 由派工方自己讀兩軸，不開 subagent，並在總結裡寫明。</p>
     <figure>
       <div class="canvas">
-        <svg viewBox="0 0 728 250" role="img" aria-label="審查迴圈：兩軸完整審查，派工方把發現對照票上的 Decisions 刪掉決定過的，貼到 MR 的那一行；實作的 session 逐項回應；之後只驗證修正；還有沒處理的就再修，最多兩輪；都處理了就是沒有未解決的留言；兩輪後還有就交給你決定。">
+        <svg viewBox="0 0 728 250" role="img" aria-label="審查迴圈：兩軸完整審查，派工方把發現對照票上的 Decisions 刪掉決定過的，貼到 MR 的那一行；實作的 agent 逐項回應；之後只驗證修正；還有沒處理的就再修，最多兩輪；都處理了就是沒有未解決的留言；兩輪後還有就交給你決定。">
           <defs>
             <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
             <marker id="h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahh" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -481,7 +481,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <circle class="tok" r="5.5"><animateMotion dur="9s" repeatCount="indefinite" path="M88,54 H586 V174 H416"/></circle>
         </svg>
       </div>
-      <figcaption>兩軸是「有沒有照規範」與「有沒有照票做」，分開審、分開回報。每個發現要附上它違反的那一句；沒有成文規範的部分，審查不自己推測風格。規範那一軸會對照功能分支上已有的名稱與寫法，同一個概念寫得不一樣就列為判斷題；diff 動到 Mermaid 圖時，把改過的圖實際畫一遍。「最多修正兩輪」算的是審查與實作之間的來回；你不同意合併前說明而帶回來的那一輪不算在內。</figcaption>
+      <figcaption>兩軸是「有沒有照規範」與「有沒有照票做」，分開審、分開回報。每個發現要附上它違反的那一句；沒有成文規範的部分，審查不自己推測風格。規範那一軸會對照基準分支（功能分支，沒有母票時是主分支）上已有的名稱與寫法，同一個概念寫得不一樣就列為判斷題；diff 動到 Mermaid 圖時，把改過的圖實際畫一遍。照票做那一軸多做兩件事：逐條找出回報說用來驗收的檢查，確認它存在、測的是驗收條件寫的事；用回報列的搜尋詞再加上自己的，搜整個 repo 找被這次修改弄錯的句子。「最多修正兩輪」算的是審查與實作之間的來回；你不同意合併前說明而帶回來的那一輪不算在內。</figcaption>
     </figure>
     <div class="notes">
       <div>
@@ -497,7 +497,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
           <li><strong>改了：</strong>附 commit</li>
           <li><strong>不成立：</strong>附理由。這是正常的結果，審查會看錯</li>
           <li><strong>需要你決定：</strong>照提問的格式貼在票上，然後停下來等</li>
-          <li>判斷題由實作的 session 先決定並寫理由，兩邊意見不一致才到你這裡</li>
+          <li>判斷題由實作的 agent 先決定並寫理由，兩邊意見不一致才到你這裡</li>
         </ul>
       </div>
     </div>
@@ -510,11 +510,11 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       <li><b>2</b><span><strong>整個功能審一次。</strong>開「功能分支 → main」的 MR，對的是 spec 與系統地圖。看的是單張票看不出來的事：跨票的用詞與寫法不一致、spec 或地圖跟最後的程式對不上。</span></li>
       <li><b>3</b><span><strong>發現開成票</strong>，回到 loop 照一般的票做。</span></li>
       <li><b>4</b><span><strong>你：</strong>標明要人做的票，手動測試、部署。排在第 3 步的修正都合併之後，你測的就是要合回 main 的那一份。</span></li>
-      <li><b>5</b><span><strong>你同意後合回 main。</strong></span></li>
-      <li><b>6</b><span><strong>你：回顧。</strong>用現有的 <code>/retro</code>。<code>/wrap-up</code> 先把輸入整理成一張清單：每張票「沒告訴我的事」、你每個決定是「照建議／討論後照建議／選了別的」、每張票修正了幾輪。清單上每一條都要有寫出來的結果，才算做完。</span></li>
+      <li><b>5</b><span><strong>你同意後合回主分支。</strong>專案檔有寫發佈分支時，「主分支 → 發佈分支」的 MR 常駐一個：沒有就開，有就把這個功能加進描述。它由你在部署時合併，用 merge commit、不用 squash，流程不碰。</span></li>
+      <li><b>6</b><span><strong>你：回顧。</strong>用現有的 <code>/retro</code>。<code>/wrap-up</code> 先把輸入整理成一張清單：每張票「沒告訴我的事」（實作的和派工方的，加上上次回顧之後做的單張票）、你對每個提問的回答是「照建議／討論後照建議／選了別的」、你主動要求改了幾次、每張票修正了幾輪、你退回說明幾輪。清單上每一條都要有寫出來的結果，才算做完。</span></li>
       <li><b>7</b><span><strong>套用與整理。</strong>照回顧的結果改；記憶縮成幾行；關掉 spec。</span></li>
     </ul>
-    <p>回顧時會用那些數字問你兩個預設要不要改：遇到問題一律停下來等、每張票合併前都要你同意。</p>
+    <p>回顧時會用那些數字問你三件事：「哪些事要停下來問、哪些由它自己決定」這條線要不要移、每張票合併前是不是都還要你同意、這個功能裡哪一步花的力氣比它值得的多。</p>
   </section>
 
   <section id="state">
@@ -524,15 +524,15 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
       <table class="tab">
         <thead><tr><th>寫在哪</th><th>用什麼表示</th><th>內容</th></tr></thead>
         <tbody>
-          <tr><td>票的標籤</td><td>一張票同時只有一個</td><td>缺資訊、可以開工、實作中、審查中、等你決定、要人做</td></tr>
-          <tr><td>票的留言</td><td>第一行是固定的標記</td><td>跟要做什麼有關的：<code>[flow] ready-check</code>、<code>[flow] started</code>、<code>[flow] question</code>、<code>[flow] answer</code></td></tr>
+          <tr><td>票的標籤</td><td>一張票同時只有一個</td><td>缺資訊、可以開工、進行中（輪到 agent）、等你（輪到你）、要人做</td></tr>
+          <tr><td>票的留言</td><td>第一行是固定的標記</td><td>跟要做什麼有關的：<code>[flow] ready-check</code>、<code>[flow] question</code>、<code>[flow] answer</code>（只用來回答提問）、<code>[flow] changed</code>（描述改了，第二行寫來源：你要求的／跟著哪張票的回答／只改文字）</td></tr>
           <tr><td>MR 的留言</td><td>第一行是固定的標記</td><td>跟這份程式有關的：<code>[flow] report</code>、<code>[flow] review 1</code>、<code>[flow] fixes 1</code>、<code>[flow] verified</code>、<code>[flow] created</code>、<code>[flow] brief</code>、<code>[flow] approved</code></td></tr>
           <tr><td>MR 上某一行程式的留言</td><td>可以標成已解決</td><td>審查的每一個發現</td></tr>
           <tr><td>票的 Blocked by</td><td></td><td>票的順序</td></tr>
         </tbody>
       </table>
     </div>
-    <p>session 的名字是「專案名-票號」，開工時寫在票的 <code>[flow] started</code> 留言裡。要找誰做了哪張票，打開那張票就看得到。</p>
+    <p>進行中的票做到哪一步，看留言的標記就知道，不另外用標籤分。第一行不是標記、又比所有標記都新的留言，算是你寫的。</p>
   </section>
 
   <section id="skills">
@@ -543,7 +543,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
         <tbody>
           <tr><td><code>/setup-project</code></td><td><span class="pill mine">自製</span></td><td>每個專案一次：一個檢查指令、專案檔、標籤、系統地圖</td></tr>
           <tr><td><code>/dispatch</code></td><td><span class="pill mine">自製</span></td><td>跑 loop：讀 tracker、開工、審查、說明、合併、收尾</td></tr>
-          <tr><td><code>implement</code></td><td><span class="pill mine">自製</span></td><td>實作一張票。由 <code>/dispatch</code> 開視窗時帶入，你不用自己打</td></tr>
+          <tr><td><code>implement</code></td><td><span class="pill mine">自製</span></td><td>實作一張票。由 <code>/dispatch</code> 派 subagent 時帶入，你不用自己打</td></tr>
           <tr><td><code>/wrap-up</code></td><td><span class="pill mine">自製</span></td><td>功能收尾</td></tr>
           <tr><td><code>/wayfinder</code> <code>/grill-with-docs</code></td><td><span class="pill ext">plugin</span></td><td>設計</td></tr>
           <tr><td><code>/research</code> <code>/prototype</code></td><td><span class="pill ext">plugin</span></td><td>設計中途拿事實與真資料</td></tr>
@@ -552,11 +552,11 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
         </tbody>
       </table>
     </div>
-    <p>沒有用 plugin 的 <code>/implement-spec</code>：它是背景 subagent 同時跑、每張票開 worktree、全部做完才審一次，跟這裡定的相反。</p>
+    <p>沒有用 plugin 的 <code>/implement-spec</code>：它是多個 subagent 同時跑、每張票開 worktree、全部做完才審一次。這裡是一次一張、每張票合併前都審、都要你同意。</p>
   </section>
 
   <footer>
-    每一條規則背後實際發生的事，記在 <code>docs/decisions.md</code>。沒有實際發生的事，就不加規則。這套流程還沒有實際跑過一個需求，第一次跑完後的回顧會是它第一次修正。
+    每一條規則背後實際發生的事，記在 <code>docs/decisions.md</code>。沒有實際發生的事，就不加規則。每次回顧後的修正也記在那裡；修改前的數字在 <code>docs/baseline-2026-12-15.md</code>。
   </footer>
 
 </div>

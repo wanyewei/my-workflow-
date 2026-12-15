@@ -21,15 +21,16 @@ Paths below are relative to this skill's base directory. The project file is the
 
 4. **The person's tickets.** Tickets labelled `ready-for-human` (manual testing, deployment) are the person's. They are done now, on the feature branch as step 3 left it, so what the person tests is what gets merged. List them, with what each needs, and wait.
 
-5. **Merge to the main branch** once the person says so.
+5. **Merge to the main branch** once the person says so. Then see to the release merge request, as the `dispatch` skill describes it.
 
-6. **Retro**, with the person. Gather, by marker, for every ticket of the feature:
-   - every line under `### [flow] not told`;
+6. **Retro**, with the person. Gather, by marker, for every ticket of the feature, and for every ticket with no parent that closed since the previous retro:
+   - every line under `### [flow] not told`, the implementer's and the dispatching side's;
    - every `[flow] answer`, counted as `as recommended`, `after discussion`, `chose otherwise`;
-   - the number of fix rounds.
+   - every `[flow] changed` that says the person asked for it;
+   - the number of fix rounds, and apart from them the rounds that carried the person's points.
 
    Write them as one numbered list and show it to the person. Ask them to run `/mattpocock-skills:retro` on this feature with that list as its starting candidates. The retro is finished when no entry on the list lacks a written outcome, "nothing, because…" included.
 
-   Then, from the counts, ask the person whether two defaults should change: stopping for every question, and approving every brief.
+   Then, from the counts, ask the person three things: whether the line between what a session asks and what it decides itself (`../../reference/question.md`) should move, whether every brief should still be approved, and which step of this feature cost them more than it was worth.
 
 7. **Apply and tidy.** Carry out the outcomes. Cut your memory of this feature down to a few lines that point at the spec ticket and the system map. Close the spec ticket.
