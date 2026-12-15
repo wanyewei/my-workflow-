@@ -10,8 +10,9 @@ Every ticket, whatever its size, gets one full review before its merge. After fi
 4. The standards axis compares the diff with what the feature branch already holds. A concept that has a name or a pattern there and gets a different one in this diff is a judgement call.
 5. When the diff touches a Mermaid block, render every diagram it changed. One that fails to render is a hard finding.
 6. **Search the whole repo for sentences the diff made wrong.** Take the words that name the behaviour the diff changed and search documents and code comments for them, the files outside the diff included. A sentence that now says something false is a finding; it quotes that sentence. The fix prefers one place that states the rule and pointers to it from the others, over correcting every copy.
-7. **Check every finding against the ticket's Decisions and its `[flow] answer` comments before posting.** Drop what is already decided, and say in the summary how many were dropped and which decision covered each.
-8. Post each remaining finding as a comment on the line it is about. Post the summary as one comment, first line `[flow] review 1`: the count per axis, then one line per finding, hard violations apart from judgement calls.
+7. **A finding that asks for one value or API in place of another says the two are equivalent and how that was checked** (for a colour: what each resolves to in every colour scheme). When it cannot be checked, the point is asked as a question in the comment, and is no finding.
+8. **Check every finding against the ticket's Decisions and its `[flow] answer` comments before posting.** Drop what is already decided, and say in the summary how many were dropped and which decision covered each.
+9. Post each remaining finding as a comment on the line it is about. Post the summary as one comment, first line `[flow] review 1`: the count per axis, then one line per finding, hard violations apart from judgement calls.
 
 ## The implementing session's answer
 

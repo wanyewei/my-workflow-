@@ -369,3 +369,17 @@ Settled with the person at the wrap-up of jira-board #62. Each line: the change,
 Left to the project file (jira-board): the quick check per commit and the full check before the report; a sample of text written to an external system shown to the person before tickets; both languages on a ticket that adds screen text; a line saying the project file is outside git. The last-but-one reverses a point dropped on 2026-12-11: this time a session translated a whole form's labels with nothing to check them against.
 
 Not done: a CI job for the check command (the person: not now).
+
+## Changes after the parent-ticket-form-fixes retro (2026-12-15)
+
+Settled with the person at the wrap-up of jira-board #74. Each line: the change, then the failure behind it.
+
+1. A finding that asks for one value or API in place of another says the two are equivalent and how that was checked; when it cannot be checked it is a question. Why: a review called `c="var(--mantine-color-error)"` an inconsistent spelling, the fix made it `c="red"`, and the two are different reds in dark mode. The whole-feature review caught it; undoing it took a ticket.
+2. A message asking for an answer under a marker gives the marker's first line exactly. Why: a session answered round 1 under `[flow] fixes 3`, the waiting script matched nothing, and the person had to say the session was done.
+3. A change to a diagram is given on the ticket as the whole changed stretch of lines in order, and the person is shown that stretch. Why: "add a step before this line" was carried out to the letter and put the step after two notes the code runs later; the person had agreed to the wording without seeing the order.
+4. Questions stay in two classes (rule 9 of 2026-12-11). Why: 4 questions, all answered as recommended, none waited long, and one was a behaviour decision the person wanted to confirm.
+5. Every brief is still approved. Why: 6 of 6 approved first time, and three of them carried something the person had to know: a behaviour, the scope of a new styling rule, and a diagram order changed by the review.
+
+Left to the project file (jira-board): the translations check also fails on Chinese in comments; a written standard for the browser checks (`web/docs/browser-checks.md`, jira-board #83), after absence assertions before render (twice), four parallel sets of helpers and a throwing wait were each left to the review's judgement.
+
+Not done: caching library behaviour found by reading its source (react-hook-form, Mantine); a rule for tickets that tidy code (the extra round was the review working); CI and a pre-commit hook (the person, earlier the same day: not now).

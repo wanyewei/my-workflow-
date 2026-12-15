@@ -20,6 +20,8 @@ Parent, What to build, Acceptance criteria and Blocked by come from the slicing 
 
 Point to a place in code or a document by its file and a quoted sentence or name. A line number may go with it, never alone: lines move when an earlier ticket merges.
 
+A change to a diagram is given as the whole changed stretch of the diagram's lines, in their new order. The person is shown that same stretch. "Before this line" leaves the order open.
+
 ## The description is the current version
 
 When a decision changes, rewrite the description, then post a `[flow] answer` comment saying what changed and why. Both, every time. Comments are the history.

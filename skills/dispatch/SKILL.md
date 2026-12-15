@@ -56,6 +56,8 @@ A small fix ticket, whose every decision is on the ticket, may instead run as a 
 
 To send to the implementing session, use `SendMessage` with its session name, the one in the ticket's `[flow] started` comment. A successful send means the message reached that session's inbox. When a notice says the session holds or refuses it, **stop**.
 
+A message that asks for an answer under a marker gives that marker's first line exactly, number included (`[flow] fixes 2`): the waiting script matches it letter for letter.
+
 ## Waiting
 
 Run in the background: `../../scripts/wait.sh <the project's waiting limit> <session name> "<marker>" <the tracker command that prints the merge request's comments for ticket-<number>>`. For a subagent, give `-` as the session name. It prints one line:
