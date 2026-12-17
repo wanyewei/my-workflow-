@@ -11,7 +11,7 @@ A ticket carries exactly one of these at a time. The label strings are in the pr
 | Label | Meaning |
 | --- | --- |
 | `needs-info` | fails a ready condition; a comment names which |
-| `ready-for-agent` | **ready**: all five ready conditions hold |
+| `ready-for-agent` | **ready**: every ready condition holds |
 | `flow:in-progress` | the agents' turn: implementing, review, fixes or writing the brief |
 | `flow:waiting-for-person` | the person's turn: a question is open, or the brief awaits approval |
 | `ready-for-human` | the work itself is the person's: manual testing, deployment |
@@ -24,7 +24,7 @@ This table is the only place that says which label follows which. Whoever causes
 
 | From | Event | By | To |
 | --- | --- | --- | --- |
-| `needs-info` | the ticket is repaired and all five ready conditions hold | whoever repairs it | `ready-for-agent` |
+| `needs-info` | the ticket is repaired and every ready condition holds | whoever repairs it | `ready-for-agent` |
 | `ready-for-agent` | `[flow] ready-check` with a failed condition | dispatching side | `needs-info` |
 | `ready-for-agent` | `[flow] ready-check` with every condition passed | dispatching side | `flow:in-progress` |
 | `flow:in-progress` | `[flow] question` | whoever asks | `flow:waiting-for-person` |
@@ -43,7 +43,7 @@ A **marker** is the fixed first line of a comment. Agents match on it; the text 
 
 | Marker | Posted on | By | Says |
 | --- | --- | --- | --- |
-| `[flow] ready-check` | ticket | dispatching side | the five conditions, each pass or fail; when all pass, also the branch and the model |
+| `[flow] ready-check` | ticket | dispatching side | the ready conditions, each pass or fail; when all pass, also the branch and the model |
 | `[flow] question` | ticket | whoever asks | one question; see `question.md` |
 | `[flow] answer` | ticket | whoever received it | the answer to one `[flow] question`: which question, the choice, the reason, how it was reached |
 | `[flow] changed` | ticket | whoever rewrote the description | what changed in the description and where the change came from; see `ticket.md` |

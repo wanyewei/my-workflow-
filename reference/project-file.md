@@ -68,4 +68,4 @@ Before the spec is written, list every read, write and relied-on behaviour of ev
 
 Every acceptance criterion ends with how it is checked: `(unit test)`, `(browser check)` or `(person)`.
 
-A ticket can be finished by reading only that ticket: the agent that implements it took no part in this conversation. The description is always the current version; a changed decision is rewritten there and noted in a comment.
+A ticket can be finished by reading only that ticket: the agent that implements it took no part in this conversation. It reads this file itself, so a ticket says only what is particular to it. The description is always the current version; a changed decision is rewritten there and noted in a comment.

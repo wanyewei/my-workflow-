@@ -47,8 +47,8 @@ One ticket is in progress at a time.
 
 ## Start
 
-1. Run the ready check in `../../reference/ticket.md` on the ticket and post `[flow] ready-check`: the five conditions and, when all pass, the branch and the model. A ticket that fails has the missing item named in that comment, and is a **stop**.
-2. Update the working folder to the base branch's tip.
+1. Run the ready check in `../../reference/ticket.md` on the ticket and post `[flow] ready-check`: the ready conditions and, when all pass, the branch and the model. A ticket that fails has the missing item named in that comment, and is a **stop**.
+2. Update the working folder to the base branch's tip. When the feature branch does not exist yet, create it from the main branch and push it.
 3. Start the implementer (**The implementer**).
 
 ## The implementer
@@ -64,8 +64,9 @@ Keep long output out of this conversation: send it to a file and read the part y
 
 ## Review
 
-1. Run the check command yourself, unless the project file says CI does and the pipeline is green.
+1. Run the check command yourself, unless the project file says CI does and the pipeline is green. When it fails, **stop**.
 2. Run round 1 of the review as `../../reference/review.md` describes. Done when `[flow] review 1` is posted; the table carries the rounds from there.
+3. A point of the review that needs the person: post the `[flow] question` yourself (`../../reference/question.md`). Hand the round's findings that do not depend on its answer to the implementer before you put the question to the person; when you cannot tell, they wait for the answer.
 
 ## A change the person asks for
 
@@ -98,10 +99,9 @@ Then tidy:
 1. **Everything left undone has a ticket.** Each item under the ticket's Not in this ticket and under the report's "Left for later" names a ticket or says "will not be done". Create the missing tickets to the checklist in `../../reference/ticket.md`.
 2. **Created outside the repo, and what you were not told.** Post `[flow] created` from the report's list: what exists in external systems, removed or not, who removes the rest. In the same comment, under `### [flow] not told`: what these files did not tell you on this ticket, one line each, "Nothing" written out.
 3. **Memory.** Delete progress about this ticket from your memory files.
-4. **Handover documents** state the present situation only.
-5. **Not told.** Collect the `### [flow] not told` sections of this feature's merged tickets. When the same thing appears in a second ticket, put it to the person now: should it become a rule, a check, or a line in the project file?
-6. **The release merge request**, when the ticket had no parent (see below).
-7. Tell the person the ticket is merged and that this is a safe point to `/clear`.
+4. **Not told.** Collect the `### [flow] not told` sections of this feature's merged tickets. When the same thing appears in a second ticket, put it to the person now: should it become a rule, a check, or a line in the project file?
+5. **The release merge request**, when the ticket had no parent (see below).
+6. Tell the person the ticket is merged and that this is a safe point to `/clear`.
 
 ## The release merge request
 
@@ -111,17 +111,7 @@ The person merges it, when they deploy; you never do. A merge commit, never a sq
 
 ## Stop
 
-Stop and tell the person, in one message that says what you saw and what you recommend:
-
-- the check command fails;
-- a ticket fails the ready check;
-- the report says `not finished`;
-- the working folder has uncommitted changes;
-- the implementer ended without posting what it was asked for;
-- a worktree is left from before;
-- the next ticket is `ready-for-human` and other tickets wait on it;
-- two rounds of fixes left a finding open;
-- the tracker is in a state the table does not cover.
+A **stop** is one message to the person that says what you saw and what you recommend.
 
 ## Worktrees
 

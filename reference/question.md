@@ -10,6 +10,8 @@ A name, a place on the screen or an implementation detail the ticket leaves open
    - what is asked, with a line or two of background;
    - the options, and what each one leads to;
    - the asker's recommendation, and why.
+
+   Every fact in the background is one you read in the file yourself: quote the file and the sentence or name. A subagent's report tells you where to look.
 2. Move the ticket's label (`tracker-state.md`, Transitions).
 3. **Stop.** Work on that ticket resumes once the `[flow] answer` comment exists. An implementer ends its turn here; the dispatching side continues it after the answer.
 
