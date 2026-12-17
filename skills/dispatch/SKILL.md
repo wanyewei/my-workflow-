@@ -90,7 +90,7 @@ When 1 to 6 hold, write the brief (`../../reference/brief.md`), post it, show it
 Once `[flow] approved` is posted, as one action:
 
 1. Merge into the base branch.
-2. Close the ticket. Closing is explicit: a merge into a branch other than the default one may leave the ticket open.
+2. Close the ticket and remove its `flow:` label. Closing is explicit: a merge into a branch other than the default one may leave the ticket open.
 3. Delete the ticket branch, and the worktree if one was opened.
 
 Then tidy:

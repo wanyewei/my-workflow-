@@ -405,3 +405,9 @@ Settled with the person on 2026-12-15, after three features and two single ticke
 Kept: every brief is approved, whatever the ticket changes. Letting tickets that change no screen merge unread was weighed and dropped: 22 of 25 briefs were approved first time, but nothing would stand in for the person's reading, since the project has no test-first habit and no CI. To be weighed again when it has both.
 
 Not done: a role file giving each task a persona (the skills already are the working rules for each role; an agent definition file with restricted tools waits for a failure that needs it); a program that computes the next step in place of the dispatch table (no failure yet at this size); CI (the person, 2026-12-15: not now).
+
+## Changes during the trial run on jira-board #84
+
+Settled with the person on 2026-12-17.
+
+1. The merge removes the ticket's `flow:` label: a row in the Transitions table, and step 2 of the dispatch skill's Merge. Why: the table had no row for the merge, so #85 and #86 were closed still carrying `flow:waiting-for-person`; the dispatching side removed it by its own judgement both times and wrote it under not told both times. The dispatch table's rows for that label do not say "open ticket", so a closed ticket carrying it could be read as a brief still waiting.

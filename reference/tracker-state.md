@@ -31,8 +31,9 @@ This table is the only place that says which label follows which. Whoever causes
 | `flow:waiting-for-person` | `[flow] answer`, and no question on the ticket is left open | whoever records it | `flow:in-progress` |
 | `flow:in-progress` | `[flow] brief` | dispatching side | `flow:waiting-for-person` |
 | `flow:waiting-for-person` | the person does not approve the brief: `[flow] review <n>` carries their points | dispatching side | `flow:in-progress` |
+| `flow:waiting-for-person` | the merge: the ticket is closed | dispatching side | no label |
 
-`[flow] approved` moves no label: the ticket closes at the merge.
+`[flow] approved` moves no label: the ticket closes at the merge, and loses its label there. A closed ticket carries no `flow:` label.
 
 A question is **open** until a `[flow] answer` that names it is posted. A brief is **current** while no `[flow] review <n>` is newer than it.
 
