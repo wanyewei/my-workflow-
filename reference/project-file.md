@@ -56,7 +56,7 @@ Before the spec is written, list every read, write and relied-on behaviour of ev
 
 **The diagram.** When the design is settled, draw the feature's sequence diagram into the system map and go through it with the person. Tickets come after the person agrees to it.
 
-**The screen.** When the request changes what a user sees, build a throwaway HTML draft of every changed screen with `prototype` and go through it with the person: what each field is called, its default, its help text, where it sits. Tickets come after the person agrees to it, and what was agreed goes into their Decisions.
+**The screen.** When the request changes what a user sees, build an HTML draft of every changed screen with `prototype` and go through it with the person: what each field is called, its default, its help text, where it sits. Tickets come after the person agrees to it. The agreed draft is attached to the spec ticket and each ticket's Decisions point at it: the implementer builds the screen from it, the review compares the screen with it, and the brief of a ticket that changes the screen links it. A decision during the feature that changes the screen changes the draft first: the person confirms the new draft, it is attached to that `[flow] answer` or `[flow] changed`, and the work goes on after that. The draft is deleted at the wrap-up.
 
 **Tickets.** Besides the slicing skill's own sections, every ticket carries:
 

@@ -48,7 +48,7 @@ One ticket is in progress at a time.
 ## Start
 
 1. Run the ready check in `../../reference/ticket.md` on the ticket and post `[flow] ready-check`: the ready conditions and, when all pass, the branch and the model. A ticket that fails has the missing item named in that comment, and is a **stop**.
-2. Update the working folder to the base branch's tip. When the feature branch does not exist yet, create it from the main branch and push it.
+2. Update the working folder to the base branch's tip. When the feature branch does not exist yet, create it from the main branch and push it. When the main branch has commits the feature branch lacks, merge it into the feature branch, run the check command and push, before step 1's sixth condition is read; `[flow] ready-check` lists the merge requests that came in. A conflict or a failing check is a **stop**. This covers a merge only.
 3. Start the implementer (**The implementer**).
 
 ## The implementer
@@ -57,7 +57,7 @@ The implementer is a subagent of this session, one per ticket, one at a time.
 
 - **Start it** with the Agent tool, on the model the ticket names. Its prompt: the ticket number, the path of the `implement` skill's `SKILL.md`, and what to do now (implement, answer round n, carry on after an answer).
 - **It ends its turn** once it has posted the report, a `[flow] question` or `[flow] fixes <n>`, and tells you so in three lines at most. Read what it did on the tracker. When it ends without having posted, **stop**.
-- **To hand it more work**, continue it with `SendMessage` while `ListAgents` still lists it; otherwise start a new one, which knows only the ticket and the merge request.
+- **To hand it more work**, continue it with `SendMessage` to the agent id it was started with: a finished implementer is resumed with what it knows, though `ListAgents` no longer lists it. When that fails, start a new one, which knows only the ticket and the merge request.
 - While it runs, leave the working folder alone.
 
 Keep long output out of this conversation: send it to a file and read the part you need.
