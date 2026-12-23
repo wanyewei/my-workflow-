@@ -448,3 +448,18 @@ In jira-board itself, not in this workflow: a pre-commit hook for the per-commit
 Not done, each with its reason on #93: a rule for a check that fails once and then passes (seen once); a rule for another session moving the shared working folder (seen once); adding the opening-value limit of `renderToStaticMarkup` to the testing document (seen once).
 
 The three wrap-up questions: the line between asking and deciding is not moved; every brief is still approved, behaviour-unchanged tickets included; no step was named as costing more than it was worth. The dispatching side's own candidate, a two-subagent review of a fifteen-line rename that found nothing, was put to the person, who left it.
+
+## Changes from the retro of jira-board #104
+
+Settled with the person on 2026-12-22 and 2026-12-23, from the 33 retro candidates gathered at the wrap-up of jira-board #104 (the Infra child ticket form) and the one ticket with no parent closed since #93's retro. The outcome of every entry is on #104. Each line: the change, then the failure behind it.
+
+1. Ready condition 5 also asks that a criterion's kind of check can see what the criterion asks (`reference/ticket.md`). Why: criteria marked `(unit test)` asked for clicks and a drop-down's options twice (#111, #112), where the unit tests have no DOM; the condition only read that a kind was named. The first was found by the implementer halfway through and cost a question to the person, three rewritten descriptions and a round on !72.
+2. After a merge, a decision that changes what a user sees or a business rule is written back to the spec ticket (dispatch skill, tidy step 2). Why: `question.md` writes back after a `[flow] answer` only; a decision made while slicing (#110) and one in an approved Decided myself line (!73) stayed on a closed ticket and a closed merge request, and the whole-feature review found the spec behind in three places. A person on a team would remember them; a fresh dispatching session reads the spec ticket and nothing else. Narrowed to those two kinds, with no marker of its own: most merges have nothing to write.
+
+In jira-board itself, not in this workflow: the project file tells whoever writes a ticket to pick the kind of check that can see the criterion; and one ticket (#118) adds to its documents the opening value a unit test cannot read (second time), resolving the implementer's marker comments, how to attach a file to a ticket, and looking a field up inside its section in a browser check (second time).
+
+Not done, each with its reason on #104: library and tool behaviours seen once; what to record when the person withdraws a point, amending a fix into an earlier commit, and an acceptance done by other steps than the ticket's (each once, each settled by the person on the spot); a withdrawn finding of the whole-feature review (once).
+
+The pass for rules to remove found nothing: its one candidate, the project file's line on adding a child ticket form, stays because three forms are still to come.
+
+The three wrap-up questions: the line between asking and deciding is not moved (one question in the feature, answered as recommended, no Decided myself line turned down); every brief is still approved, behaviour-unchanged tickets included; no step was named as costing more than it was worth. Recorded only: the whole-feature review led to one tidy-up ticket (#119), against four at #84.

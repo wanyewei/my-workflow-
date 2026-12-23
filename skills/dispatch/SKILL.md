@@ -97,11 +97,12 @@ Once `[flow] approved` is posted, as one action:
 Then tidy:
 
 1. **Everything left undone has a ticket.** Each item under the ticket's Not in this ticket and under the report's "Left for later" names a ticket or says "will not be done". Create the missing tickets to the checklist in `../../reference/ticket.md`.
-2. **Created outside the repo, and what you were not told.** Post `[flow] created` from the report's list: what exists in external systems, removed or not, who removes the rest. In the same comment, under `### [flow] not told`: what these files did not tell you on this ticket, one line each, "Nothing" written out.
-3. **Memory.** Delete progress about this ticket from your memory files.
-4. **Not told.** Collect the `### [flow] not told` sections of this feature's merged tickets. When the same thing appears in a second ticket, put it to the person now: should it become a rule, a check, or a line in the project file?
-5. **The release merge request**, when the ticket had no parent (see below).
-6. Tell the person the ticket is merged and that this is a safe point to `/clear`.
+2. **The spec ticket.** When the merged ticket's Decisions or an approved Decided myself line changes what a user sees or a business rule, and the spec ticket states it otherwise or leaves it open, rewrite the spec ticket now, with a `[flow] changed` comment that names this ticket.
+3. **Created outside the repo, and what you were not told.** Post `[flow] created` from the report's list: what exists in external systems, removed or not, who removes the rest. In the same comment, under `### [flow] not told`: what these files did not tell you on this ticket, one line each, "Nothing" written out.
+4. **Memory.** Delete progress about this ticket from your memory files.
+5. **Not told.** Collect the `### [flow] not told` sections of this feature's merged tickets. When the same thing appears in a second ticket, put it to the person now: should it become a rule, a check, or a line in the project file?
+6. **The release merge request**, when the ticket had no parent (see below).
+7. Tell the person the ticket is merged and that this is a safe point to `/clear`.
 
 ## The release merge request
 

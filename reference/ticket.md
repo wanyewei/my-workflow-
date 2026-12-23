@@ -40,7 +40,7 @@ All six hold before a ticket is **ready**:
 2. Every ticket under Blocked by is closed.
 3. Real data is in hand for every external system the ticket touches.
 4. Docs to update is filled in, with the words searched for.
-5. Every acceptance criterion says how it is checked.
+5. Every acceptance criterion says how it is checked, and that kind of check can see what the criterion asks.
 6. Every file, test, check and locale key the description names was opened on the base branch's tip and is what the description says, and the description's points were read against each other.
 
 The dispatching side checks these before it starts a ticket, and posts the result as a `[flow] ready-check` comment, one line per condition; the line for condition 6 lists each name looked up and where it was found. For a ticket that fails one, the comment names what is missing.
